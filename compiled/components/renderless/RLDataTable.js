@@ -28,5 +28,5 @@ module.exports = function () {
 
       return cls.join(';');
     }
-  });
+  })[0];
 };
