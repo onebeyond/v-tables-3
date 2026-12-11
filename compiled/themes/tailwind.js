@@ -4,6 +4,7 @@ module.exports = function () {
   return {
     framework: 'tailwind',
     table: 'table-auto',
+    tbody: '',
     thead: '',
     th: 'border px-4 py-2',
     td: 'border px-4 py-2',
@@ -37,7 +38,7 @@ module.exports = function () {
       text: 'text-left ml-1'
     },
     pagination: {
-      nav: 'mt-1',
+      nav: 'mt-1 text-center',
       count: 'text-center',
       wrapper: 'pagination',
       list: 'flex',

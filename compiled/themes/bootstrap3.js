@@ -4,6 +4,7 @@ module.exports = function () {
   return {
     framework: 'bootstrap3',
     table: 'table table-striped table-bordered table-hover',
+    tbody: '',
     thead: '',
     th: '',
     td: '',
@@ -35,7 +36,7 @@ module.exports = function () {
       caret: 'caret'
     },
     pagination: {
-      nav: '',
+      nav: 'text-center',
       count: '',
       wrapper: '',
       list: 'pagination',

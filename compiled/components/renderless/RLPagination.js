@@ -25,7 +25,6 @@ var _default = exports.default = {
       optionsObj: {
         theme: (0, _merge.default)(this.theme.pagination, {
           wrapper: `${this.theme.row} ${this.theme.column} ${this.theme.contentCenter}`,
-          nav: this.theme.center,
           count: `${this.theme.center} ${this.theme.column}`
         }),
         chunk: this.opts().pagination.chunk,

@@ -34,13 +34,13 @@ var _default = exports.default = {
   methods: {
     content() {
       if (this.options.templates[this.column]) {
-        return this.render(this.Row, this.column, this.index, _vue.h);
+        return this.render(this.Row, this.column, this.index(), _vue.h);
       }
       if (this.slots()[this.column]) {
         var data = {
           row: this.Row,
           column: this.column,
-          index: this.index
+          index: this.index()
         };
         if (this.options.editableColumns.includes(this.column)) {
           data = (0, _merge.default)(data, this.getEditFunctions());

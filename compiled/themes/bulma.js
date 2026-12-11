@@ -4,6 +4,7 @@ module.exports = function () {
   return {
     framework: 'bulma',
     table: 'table is-bordered is-striped is-hoverable is-fullwidth',
+    tbody: '',
     row: 'columns',
     thead: '',
     th: '',
@@ -35,7 +36,7 @@ module.exports = function () {
       caret: 'fa fa-angle-down'
     },
     pagination: {
-      nav: '',
+      nav: 'has-text-centered',
       count: '',
       wrapper: 'pagination',
       list: 'pagination-list',

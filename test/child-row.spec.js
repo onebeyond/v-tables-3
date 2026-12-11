@@ -168,3 +168,30 @@ describe(suite + ': Child row', () => {
 
 });
 
+
+describe(suite + ': Child row (disabled rows)', () => {
+	beforeEach(async () => {
+		await setOptions({
+			childRow,
+			// the first row of the example data can't be expanded
+			disabledChildRows: row => row.code === 'ZW'
+		});
+	});
+
+	it('hides the toggler of a disabled row', () => {
+		expect(wrapper.find('table tbody tr:nth-child(1) td:first-child span').exists()).toBe(false);
+		expect(wrapper.find('table tbody tr:nth-child(2) td:first-child span').exists()).toBe(true);
+	});
+
+	it('does not open the child row of a disabled row', async () => {
+		await wrapper.find('table tbody tr:nth-child(1) td:first-child').trigger('click');
+		await nextTick();
+		expect(wrapper.findAll('.VueTables__child-row').length).toBe(0);
+	});
+
+	it('still opens the child row of the other rows', async () => {
+		await wrapper.find('table tbody tr:nth-child(2) td:first-child').trigger('click');
+		await nextTick();
+		expect(wrapper.findAll('.VueTables__child-row').length).toBe(1);
+	});
+});

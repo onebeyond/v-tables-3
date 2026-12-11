@@ -16,6 +16,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 var data = require("./mixins/data");
 var created = require("./mixins/created");
 var provide = require("./mixins/provide");
+var watch = require("./mixins/watch");
 function install(app, globalOptions) {
   let theme = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "bootstrap3";
   let componentsOverride = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
@@ -96,7 +97,7 @@ function install(app, globalOptions) {
       return _merge.default.recursive(data(), {
         source: "client",
         loading: false,
-        theme: _merge.default.recursive(Theme, themeOverride),
+        theme: _merge.default.recursive(true, Theme, themeOverride),
         globalOptions,
         // the override components are plain objects: Vue warns if they're made reactive
         componentsOverride: (0, _vue.markRaw)(componentsOverride),
@@ -104,6 +105,7 @@ function install(app, globalOptions) {
         time: Date.now()
       }, (0, _data.default)("client", this.options.initialPage));
     },
+    watch,
     computed: {
       q: require("./computed/q"),
       customQ: require("./computed/custom-q"),

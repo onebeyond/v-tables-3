@@ -11,7 +11,7 @@ var _default = exports.default = {
   provide() {
     return {
       row: () => this.row,
-      index: this.index
+      index: () => this.index
     };
   },
   render() {

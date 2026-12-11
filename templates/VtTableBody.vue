@@ -1,5 +1,5 @@
 <template>
-    <tbody>
+    <tbody :class="props.theme.tbody">
     <slot-content :render="props.slots.prependBody"/>
     <vt-no-results-row v-if="props.data.length === 0"/>
     <rows :table="props"/>

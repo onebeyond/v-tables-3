@@ -6,6 +6,7 @@ module.exports = function () {
     td: '',
     thead: '',
     table: 'table table-striped table-bordered table-hover',
+    tbody: '',
     row: 'row',
     th: '',
     tr: '',
@@ -34,7 +35,7 @@ module.exports = function () {
       caret: 'caret'
     },
     pagination: {
-      nav: '',
+      nav: 'text-center',
       count: '',
       wrapper: '',
       list: 'pagination',

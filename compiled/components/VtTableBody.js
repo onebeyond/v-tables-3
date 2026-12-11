@@ -74,7 +74,9 @@ var _default = exports.default = {
         }
         return props.override ? (0, _vue.h)(props.override, {
           props: (0, _omit.default)(props)
-        }) : (0, _vue.createVNode)("tbody", null, [props.slots.prependBody ? props.slots.prependBody() : '', props.data.length === 0 ? (0, _vue.h)(_VtNoResultsRow.default) : '', rows, props.slots.appendBody ? props.slots.appendBody() : '']);
+        }) : (0, _vue.createVNode)("tbody", {
+          "class": props.theme.tbody
+        }, [props.slots.prependBody ? props.slots.prependBody() : '', props.data.length === 0 ? (0, _vue.h)(_VtNoResultsRow.default) : '', rows, props.slots.appendBody ? props.slots.appendBody() : '']);
       }
     });
   }

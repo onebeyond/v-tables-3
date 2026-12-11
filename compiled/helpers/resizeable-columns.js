@@ -14,6 +14,10 @@ module.exports = function (table, hasChildRow, isChildRowTogglerFirst, resizeabl
   var i = hasChildRow && isChildRowTogglerFirst ? 1 : 0;
   var till = hasChildRow && !isChildRowTogglerFirst ? cols.length - 2 : cols.length;
   for (; i < till; i++) {
+    // the headings can be rendered again (a column was added, say): don't add a second handle
+    if (cols[i].getElementsByClassName('resize-handle').length) {
+      continue;
+    }
     var div = createDiv(tableHeight);
     div.className = "resize-handle";
     cols[i].appendChild(div);

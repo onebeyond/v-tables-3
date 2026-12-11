@@ -58,7 +58,7 @@ export default {
 
                 return props.override ? h(props.override, {
                     props: omit(props)
-                }) : <tbody>
+                }) : <tbody class={props.theme.tbody}>
                 {props.slots.prependBody ? props.slots.prependBody() : ''}
                 {props.data.length === 0 ? h(VtNoResultsRow) : ''}
                 {rows}
