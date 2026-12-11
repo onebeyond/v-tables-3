@@ -3,15 +3,15 @@
 var _state = _interopRequireDefault(require("./state"));
 var _mutations = _interopRequireDefault(require("./mutations"));
 var _merge = _interopRequireDefault(require("merge"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 module.exports = function (self) {
   var Module = {
-    state: (0, _state["default"])(self),
-    mutations: (0, _mutations["default"])(self)
+    state: (0, _state.default)(self),
+    mutations: (0, _mutations.default)(self)
   };
   var hasModule = self.$store.hasModule ? self.$store.hasModule(self.name) : self.$store.state && self.$store.state[self.name];
   if (hasModule) {
-    Module.state = _merge["default"].recursive(Module.state, self.$store.state[self.name]);
+    Module.state = _merge.default.recursive(Module.state, self.$store.state[self.name]);
     self.$store.unregisterModule(self.name);
   }
   self.$store.registerModule(self.name, Module);

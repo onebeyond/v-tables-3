@@ -3,8 +3,8 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = {
+exports.default = void 0;
+var _default = exports.default = {
   name: 'RLTextFilter',
   inject: ['opts', 'search', 'query', 'theme', 'getHeading', 'display', 'getColumnName', 'componentsOverride'],
   props: {
@@ -13,8 +13,8 @@ var _default = exports["default"] = {
       type: String
     }
   },
-  render: function render() {
-    return this.$slots["default"]({
+  render() {
+    return this.$slots.default({
       opts: this.opts(),
       column: this.column,
       debounce: this.opts().debounce,

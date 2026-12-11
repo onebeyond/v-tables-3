@@ -1,13 +1,13 @@
 "use strict";
 
 var _ucfirst = _interopRequireDefault(require("../helpers/ucfirst"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 module.exports = function (value, h) {
   if (typeof value !== 'string') return '';
-  if (typeof this.$parent.$slots["h__".concat(value)] !== 'undefined') {
-    return this.$parent.$slots["h__".concat(value)]();
+  if (typeof this.$parent.$slots[`h__${value}`] !== 'undefined') {
+    return this.$parent.$slots[`h__${value}`]();
   }
-  var derivedHeading = (0, _ucfirst["default"])(value.split("_").join(" "));
+  var derivedHeading = (0, _ucfirst.default)(value.split("_").join(" "));
   if (!this.opts.headings.hasOwnProperty(value)) return derivedHeading;
   if (typeof this.opts.headings[value] === 'function') {
     if (h) return this.opts.headings[value].call(this.$parent, h);

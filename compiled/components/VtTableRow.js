@@ -3,43 +3,41 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLTableRow = _interopRequireDefault(require("./renderless/RLTableRow"));
 var _VtTableCell = _interopRequireDefault(require("./VtTableCell"));
 var _VtChildRowToggler = _interopRequireDefault(require("./VtChildRowToggler"));
 var _VtRowSelector = _interopRequireDefault(require("./VtRowSelector"));
 var _omit = _interopRequireDefault(require("../helpers/omit"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VtTableRow',
   props: ['row', 'index'],
   components: {
-    RLTableRow: _RLTableRow["default"],
-    VtTableCell: _VtTableCell["default"],
-    VtChildRowToggler: _VtChildRowToggler["default"],
-    VtRowSelector: _VtRowSelector["default"]
+    RLTableRow: _RLTableRow.default,
+    VtTableCell: _VtTableCell.default,
+    VtChildRowToggler: _VtChildRowToggler.default,
+    VtRowSelector: _VtRowSelector.default
   },
-  render: function render() {
-    return (0, _vue.h)(_RLTableRow["default"], {
+  render() {
+    return (0, _vue.h)(_RLTableRow.default, {
       row: this.row,
       index: this.index
     }, {
-      "default": function _default(props) {
+      default: function (props) {
         return props.override ? (0, _vue.h)(props.override, {
-          props: (0, _omit["default"])(props)
+          props: (0, _omit.default)(props)
         }) : (0, _vue.createVNode)("tr", (0, _vue.mergeProps)({
-          "class": "VueTables__row " + props.rowAttrs["class"]
+          "class": `VueTables__row ` + props.rowAttrs.class
         }, props.rowAttrs.attrs, {
           "onClick": props.rowEvents.click,
           "onDblclick": props.rowEvents.click
-        }), [props.selectable ? (0, _vue.h)(_VtRowSelector["default"]) : '', props.childRowTogglerFirst ? (0, _vue.h)(_VtChildRowToggler["default"], {
+        }), [props.selectable ? (0, _vue.h)(_VtRowSelector.default) : '', props.childRowTogglerFirst ? (0, _vue.h)(_VtChildRowToggler.default, {
           rowId: props.rowId
-        }) : '', props.columns.map(function (column) {
-          return (0, _vue.h)(_VtTableCell["default"], {
-            column: column
-          });
-        }), props.childRowTogglerLast ? (0, _vue.h)(_VtChildRowToggler["default"], {
+        }) : '', props.columns.map(column => (0, _vue.h)(_VtTableCell.default, {
+          column
+        })), props.childRowTogglerLast ? (0, _vue.h)(_VtChildRowToggler.default, {
           rowId: props.rowId
         }) : '']);
       }

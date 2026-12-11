@@ -3,36 +3,33 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _config = _interopRequireDefault(require("./config"));
 var _merge = _interopRequireDefault(require("merge"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'RenderlessPagination',
   inject: ['Page', 'records', 'perPage'],
   props: {
     itemClass: {
       required: false,
-      "default": 'VuePagination__pagination-item'
+      default: 'VuePagination__pagination-item'
     }
   },
-  render: function render() {
-    var _this = this;
-    return this.$slots["default"]({
+  render() {
+    return this.$slots.default({
       override: this.opts.template,
       showPagination: this.totalPages > 1,
       pages: this.pages,
-      pageEvents: function pageEvents(page) {
+      pageEvents: page => {
         return {
-          click: function click() {
-            return _this.setPage(page);
-          },
-          keydown: function keydown(e) {
+          click: () => this.setPage(page),
+          keydown: e => {
             if (e.key === 'ArrowRight') {
-              _this.next();
+              this.next();
             }
             if (e.key === 'ArrowLeft') {
-              _this.prev();
+              this.prev();
             }
           }
         };
@@ -47,46 +44,46 @@ var _default = exports["default"] = {
       setNextChunk: this.nextChunk,
       setPrevPage: this.prev,
       firstPageProps: {
-        "class": this.Theme.link,
+        class: this.Theme.link,
         disabled: this.page === 1
       },
       lastPageProps: {
-        "class": this.Theme.link,
+        class: this.Theme.link,
         disabled: this.page === this.totalPages
       },
       prevProps: {
-        "class": this.Theme.link,
+        class: this.Theme.link,
         disabled: !!this.allowedPageClass(this.page - 1)
       },
       nextProps: {
-        "class": this.Theme.link,
+        class: this.Theme.link,
         disabled: !!this.allowedPageClass(this.page + 1)
       },
-      pageClasses: function pageClasses(page) {
-        return "".concat(_this.itemClass, " ").concat(_this.Theme.item, " ").concat(_this.activeClass(page));
+      pageClasses: page => {
+        return `${this.itemClass} ${this.Theme.item} ${this.activeClass(page)}`;
       },
       prevChunkProps: {
-        "class": this.Theme.link,
+        class: this.Theme.link,
         disabled: !this.allowedChunk(-1)
       },
       nextChunkProps: {
-        "class": this.Theme.link,
+        class: this.Theme.link,
         disabled: !this.allowedChunk(1)
       },
       setNextPage: this.next,
       theme: {
         nav: this.Theme.nav,
-        list: "VuePagination__pagination ".concat(this.Theme.list),
-        prev: "".concat(this.itemClass, " ").concat(this.itemClass, "-prev-page ").concat(this.Theme.item, " ").concat(this.Theme.prev, " ").concat(this.allowedPageClass(this.page - 1)),
-        next: "".concat(this.itemClass, "  ").concat(this.itemClass, "-next-page ").concat(this.Theme.item, " ").concat(this.Theme.next, " ").concat(this.allowedPageClass(this.page + 1)),
-        prevChunk: "".concat(this.itemClass, " ").concat(this.Theme.item, " ").concat(this.Theme.prev, " ").concat(this.itemClass, "-prev-chunk ").concat(this.allowedChunkClass(-1)),
-        nextChunk: "".concat(this.itemClass, " ").concat(this.Theme.item, " ").concat(this.Theme.next, " ").concat(this.itemClass, "-next-chunk ").concat(this.allowedChunkClass(1)),
-        firstPage: "".concat(this.itemClass, " ").concat(this.Theme.item, " ").concat(this.page === 1 ? this.Theme.disabled : '', " ").concat(this.itemClass, "-first-page"),
-        lastPage: "".concat(this.itemClass, " ").concat(this.Theme.item, " ").concat(this.page === this.totalPages ? this.Theme.disabled : '', " ").concat(this.itemClass, "-last-page"),
+        list: `VuePagination__pagination ${this.Theme.list}`,
+        prev: `${this.itemClass} ${this.itemClass}-prev-page ${this.Theme.item} ${this.Theme.prev} ${this.allowedPageClass(this.page - 1)}`,
+        next: `${this.itemClass}  ${this.itemClass}-next-page ${this.Theme.item} ${this.Theme.next} ${this.allowedPageClass(this.page + 1)}`,
+        prevChunk: `${this.itemClass} ${this.Theme.item} ${this.Theme.prev} ${this.itemClass}-prev-chunk ${this.allowedChunkClass(-1)}`,
+        nextChunk: `${this.itemClass} ${this.Theme.item} ${this.Theme.next} ${this.itemClass}-next-chunk ${this.allowedChunkClass(1)}`,
+        firstPage: `${this.itemClass} ${this.Theme.item} ${this.page === 1 ? this.Theme.disabled : ''} ${this.itemClass}-first-page`,
+        lastPage: `${this.itemClass} ${this.Theme.item} ${this.page === this.totalPages ? this.Theme.disabled : ''} ${this.itemClass}-last-page`,
         link: this.Theme.link,
-        page: "".concat(this.itemClass, " ").concat(this.Theme.item),
+        page: `${this.itemClass} ${this.Theme.item}`,
         wrapper: this.Theme.wrapper,
-        count: "VuePagination__count ".concat(this.Theme.count)
+        count: `VuePagination__count ${this.Theme.count}`
       },
       hasRecords: this.hasRecords,
       count: this.count,
@@ -105,15 +102,15 @@ var _default = exports["default"] = {
       formatNumber: this.formatNumber
     });
   },
-  data: function data() {
+  data: function () {
     return {
       firstPage: this.$parent.modelValue,
-      For: this.$parent["for"],
+      For: this.$parent.for,
       Options: this.$parent.options
     };
   },
   watch: {
-    page: function page(val) {
+    page(val) {
       if (this.opts.chunksNavigation === 'scroll' && this.allowedPage(val) && !this.inDisplay(val)) {
         if (val === this.totalPages) {
           var first = val - this.opts.chunk + 1;
@@ -126,16 +123,16 @@ var _default = exports["default"] = {
     }
   },
   computed: {
-    Records: function Records() {
+    Records() {
       return this.records();
     },
-    PerPage: function PerPage() {
+    PerPage() {
       return this.perPage();
     },
-    opts: function opts() {
-      return _merge["default"].recursive((0, _config["default"])(), this.Options);
+    opts() {
+      return _merge.default.recursive((0, _config.default)(), this.Options);
     },
-    Theme: function Theme() {
+    Theme() {
       if (this.opts.theme instanceof Object) {
         return this.opts.theme;
       }
@@ -145,99 +142,99 @@ var _default = exports["default"] = {
         bulma: require('./themes/bulma')
       };
       if (!themes[this.opts.theme]) {
-        throw "vue-pagination-2: the theme ".concat(this.opts.theme, " does not exist");
+        throw `vue-pagination-2: the theme ${this.opts.theme} does not exist`;
       }
       return themes[this.opts.theme];
     },
-    page: function page() {
+    page() {
       return this.Page();
     },
-    pages: function pages() {
+    pages: function () {
       if (!this.Records) return [];
       return range(this.paginationStart, this.pagesInCurrentChunk);
     },
-    totalPages: function totalPages() {
+    totalPages: function () {
       return this.Records ? Math.ceil(this.Records / this.PerPage) : 1;
     },
-    totalChunks: function totalChunks() {
+    totalChunks: function () {
       return Math.ceil(this.totalPages / this.opts.chunk);
     },
-    currentChunk: function currentChunk() {
+    currentChunk: function () {
       return Math.ceil(this.page / this.opts.chunk);
     },
-    paginationStart: function paginationStart() {
+    paginationStart: function () {
       if (this.opts.chunksNavigation === 'scroll') {
         return this.firstPage;
       }
       return (this.currentChunk - 1) * this.opts.chunk + 1;
     },
-    pagesInCurrentChunk: function pagesInCurrentChunk() {
+    pagesInCurrentChunk: function () {
       return this.paginationStart + this.opts.chunk <= this.totalPages ? this.opts.chunk : this.totalPages - this.paginationStart + 1;
     },
-    hasRecords: function hasRecords() {
+    hasRecords() {
       return parseInt(this.Records) > 0;
     },
-    count: function count() {
+    count: function () {
       if (/{page}/.test(this.opts.texts.count)) {
         if (this.totalPages <= 1) return '';
         return this.opts.texts.count.replace('{page}', this.page).replace('{pages}', this.totalPages);
       }
-      var parts = this.opts.texts.count.split('|');
-      var from = (this.page - 1) * this.PerPage + 1;
-      var to = this.page == this.totalPages ? this.Records : from + this.PerPage - 1;
-      var i = Math.min(this.Records == 1 ? 2 : this.totalPages == 1 ? 1 : 0, parts.length - 1);
+      let parts = this.opts.texts.count.split('|');
+      let from = (this.page - 1) * this.PerPage + 1;
+      let to = this.page == this.totalPages ? this.Records : from + this.PerPage - 1;
+      let i = Math.min(this.Records == 1 ? 2 : this.totalPages == 1 ? 1 : 0, parts.length - 1);
       return parts[i].replace('{count}', this.formatNumber(this.Records)).replace('{from}', this.formatNumber(from)).replace('{to}', this.formatNumber(to));
     }
   },
   methods: {
-    setPage: function setPage(page) {
+    setPage: function (page) {
       if (this.allowedPage(page)) {
         this.paginate(page);
       }
     },
-    paginate: function paginate(page) {
+    paginate(page) {
       this.$parent.$emit('update:modelValue', page);
 
       // this.$nextTick(() => {
       //     this.$el.querySelector('li.active button').focus();
       // });
     },
-    next: function next() {
+    next: function () {
       return this.setPage(this.page + 1);
     },
-    prev: function prev() {
+    prev: function () {
       return this.setPage(this.page - 1);
     },
-    inDisplay: function inDisplay(page) {
+    inDisplay(page) {
       var start = this.firstPage;
       var end = start + this.opts.chunk - 1;
       return page >= start && page <= end;
     },
-    nextChunk: function nextChunk() {
+    nextChunk: function () {
       return this.setChunk(1);
     },
-    prevChunk: function prevChunk() {
+    prevChunk: function () {
       return this.setChunk(-1);
     },
-    setChunk: function setChunk(direction) {
+    setChunk: function (direction) {
       this.setPage((this.currentChunk - 1 + direction) * this.opts.chunk + 1);
     },
-    allowedPage: function allowedPage(page) {
+    allowedPage: function (page) {
       return page >= 1 && page <= this.totalPages;
     },
-    allowedChunk: function allowedChunk(direction) {
+    allowedChunk: function (direction) {
       return direction == 1 && this.currentChunk < this.totalChunks || direction == -1 && this.currentChunk > 1;
     },
-    allowedPageClass: function allowedPageClass(direction) {
+    allowedPageClass: function (direction) {
       return this.allowedPage(direction) ? '' : this.Theme.disabled;
     },
-    allowedChunkClass: function allowedChunkClass(direction) {
+    allowedChunkClass: function (direction) {
       return this.allowedChunk(direction) ? '' : this.Theme.disabled;
     },
-    activeClass: function activeClass(page) {
+    activeClass: function (page) {
       return this.page == page ? this.Theme.active : '';
     },
-    formatNumber: function formatNumber(num) {
+    formatNumber: function (num) {
       if (!this.opts.format) return num;
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }

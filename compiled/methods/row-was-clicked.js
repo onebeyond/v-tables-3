@@ -12,7 +12,7 @@ module.exports = function (row, index, event) {
   }
   this.dispatch('row-click', {
     row: data,
-    index: index,
-    event: event
+    index,
+    event
   });
 };

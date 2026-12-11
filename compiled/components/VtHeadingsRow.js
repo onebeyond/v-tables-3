@@ -3,24 +3,24 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLHeadingsRow = _interopRequireDefault(require("./renderless/RLHeadingsRow"));
 var _VtTableHeading = _interopRequireDefault(require("./VtTableHeading"));
 var _omit = _interopRequireDefault(require("../helpers/omit"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VtHeadingsRow',
   components: {
-    RLHeadingsRow: _RLHeadingsRow["default"],
-    VtTableHeading: _VtTableHeading["default"]
+    RLHeadingsRow: _RLHeadingsRow.default,
+    VtTableHeading: _VtTableHeading.default
   },
-  render: function render() {
-    return (0, _vue.h)(_RLHeadingsRow["default"], {}, {
-      "default": function _default(props) {
+  render() {
+    return (0, _vue.h)(_RLHeadingsRow.default, {}, {
+      default: function (props) {
         if (props.override) {
           return (0, _vue.h)(props.override, {
-            props: (0, _omit["default"])(props)
+            props: (0, _omit.default)(props)
           });
         }
         var headings = [];
@@ -28,12 +28,10 @@ var _default2 = exports["default"] = {
           var checkbox = props.opts.selectable.mode === 'single' ? '' : (0, _vue.createVNode)("input", {
             "id": "vt-toggle-all",
             "type": "checkbox",
-            "onClick": function onClick(e) {
-              return props.toggleAll(e);
-            }
+            "onClick": e => props.toggleAll(e)
           }, null);
           headings.push((0, _vue.createVNode)("th", {
-            "class": "VueTables__select-row VueTables__select-all ".concat(props.theme.th),
+            "class": `VueTables__select-row VueTables__select-all ${props.theme.th}`,
             "style": props.thStyle
           }, [checkbox]));
         }
@@ -43,8 +41,8 @@ var _default2 = exports["default"] = {
           }, null));
         }
         props.columns.map(function (column) {
-          headings.push((0, _vue.h)(_VtTableHeading["default"], {
-            column: column
+          headings.push((0, _vue.h)(_VtTableHeading.default, {
+            column
           }));
         });
         if (props.childRowTogglerLast) {

@@ -3,18 +3,18 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLPaginationCount = _interopRequireDefault(require("./renderless/RLPaginationCount"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VtPaginationCount',
   components: {
-    RLPaginationCount: _RLPaginationCount["default"]
+    RLPaginationCount: _RLPaginationCount.default
   },
-  render: function render() {
-    return (0, _vue.h)(_RLPaginationCount["default"], {}, {
-      "default": function _default(props) {
+  render() {
+    return (0, _vue.h)(_RLPaginationCount.default, {}, {
+      default: function (props) {
         return (0, _vue.withDirectives)((0, _vue.createVNode)("p", null, [(0, _vue.createTextVNode)("Showing records "), props.from, (0, _vue.createTextVNode)(" to "), props.to, (0, _vue.createTextVNode)(" out of "), props.total]), [[_vue.vShow, props.total]]);
       }
     });

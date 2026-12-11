@@ -21,7 +21,7 @@ module.exports = function () {
   this.allFilteredData = JSON.parse(JSON.stringify(data));
   var offset = this.opts.pagination.virtual ? 0 : (this.page - 1) * this.limit;
   var limit = this.opts.pagination.virtual ? this.limit * this.page : this.limit;
-  var res = data.splice(offset, limit);
+  let res = data.splice(offset, limit);
   if (this.groupBy) {
     return toArray(groupData(res, JSON.parse(JSON.stringify(this.groupBy))), this.groupBy);
   }
@@ -29,9 +29,9 @@ module.exports = function () {
   return res;
 };
 function groupData(data, keys) {
-  var i = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
+  let i = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
   var key;
-  var result = data.reduce(function (r, a) {
+  let result = data.reduce((r, a) => {
     key = a[keys[i]];
     r[key] = r[key] || [];
     r[key].push(a);
@@ -46,7 +46,7 @@ function groupData(data, keys) {
   return result;
 }
 function toArray(data, groupBy) {
-  var i = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
+  let i = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
   var res = [];
   for (var item in data) {
     res.push({

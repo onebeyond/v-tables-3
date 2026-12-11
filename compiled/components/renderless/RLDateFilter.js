@@ -3,13 +3,13 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = {
+exports.default = void 0;
+var _default = exports.default = {
   name: 'RLDateFilter',
   inject: ['getHeading', 'display', 'componentsOverride', 'opts'],
   props: ['column'],
-  render: function render(h) {
-    return this.$slots["default"]({
+  render(h) {
+    return this.$slots.default({
       opts: this.opts(),
       column: this.column,
       placeholder: this.display('filterBy', {

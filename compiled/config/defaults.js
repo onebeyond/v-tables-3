@@ -58,7 +58,7 @@ module.exports = function () {
       down: "glyphicon-chevron-down"
     },
     addSortedClassToCells: false,
-    sortingAlgorithm: function sortingAlgorithm(data, column) {
+    sortingAlgorithm(data, column) {
       return data.sort(this.getSortFn(column));
     },
     filterAlgorithm: {},
@@ -94,10 +94,10 @@ module.exports = function () {
     uniqueKey: "id",
     requestFunction: false,
     useDrawCounter: false,
-    requestAdapter: function requestAdapter(data) {
+    requestAdapter: function (data) {
       return data;
     },
-    responseAdapter: function responseAdapter(resp) {
+    responseAdapter: function (resp) {
       var data = this.getResponseData(resp);
       return {
         data: data.data,

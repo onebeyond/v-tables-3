@@ -13,7 +13,7 @@ module.exports = function (data) {
     return axios.get(this.url, {
       params: data,
       cancelToken: this.cancelToken.token
-    })["catch"](function (e) {
+    }).catch(function (e) {
       this.cancelToken = null;
       this.dispatch('error', e);
       this.loadingError = true;

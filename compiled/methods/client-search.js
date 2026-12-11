@@ -1,28 +1,27 @@
 "use strict";
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 var object_filled_keys_count = require('../helpers/object-filled-keys-count');
 var is_valid_moment_object = require('../helpers/is-valid-moment-object');
 var filterByCustomFilters = require('../filters/custom-filters');
 module.exports = function (data, e) {
   if (e) {
-    var _query = this.query;
+    let query = this.query;
     this.setPage(1, true);
     var name = this.getName(e.target.name);
-    var value = _typeof(e.target.value) === 'object' ? e.target.value : '' + e.target.value;
+    var value = typeof e.target.value === 'object' ? e.target.value : '' + e.target.value;
     if (name) {
-      _query[name] = value;
+      query[name] = value;
     } else {
-      _query = value;
+      query = value;
     }
-    this.vuex ? this.commit('SET_FILTER', _query) : this.query = _query;
-    this.updateState('query', _query);
+    this.vuex ? this.commit('SET_FILTER', query) : this.query = query;
+    this.updateState('query', query);
     if (name) {
       this.dispatch('filter', {
-        name: name,
-        value: value
+        name,
+        value
       });
-      this.dispatch("filter::".concat(name), value);
+      this.dispatch(`filter::${name}`, value);
     } else {
       this.dispatch('filter', value);
     }
@@ -73,7 +72,7 @@ function setCurrentQuery(query) {
   return query;
 }
 function foundMatch(query, value, isListFilter) {
-  if (['string', 'number', 'boolean'].indexOf(_typeof(value)) > -1) {
+  if (['string', 'number', 'boolean'].indexOf(typeof value) > -1) {
     value = String(value).toLowerCase();
   }
 
@@ -94,7 +93,7 @@ function foundMatch(query, value, isListFilter) {
     var end = moment(query.end, 'YYYY-MM-DD HH:mm:ss');
     return value >= start && value <= end;
   }
-  if (_typeof(value) === 'object') {
+  if (typeof value === 'object') {
     for (var key in value) {
       if (foundMatch(query, value[key])) return true;
     }

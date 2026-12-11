@@ -16,15 +16,11 @@ module.exports = function (secondaryCol) {
       this.userMultiSorting[this.orderBy.column] = multi;
     }
   } else {
-    var secondary = multi.filter(function (col) {
-      return col.column == secondaryCol;
-    })[0];
+    var secondary = multi.filter(col => col.column == secondaryCol)[0];
     if (secondary) {
       if (!secondary.ascending) {
         // remove sort
-        this.userMultiSorting[primaryCol] = multi.filter(function (col) {
-          return col.column != secondaryCol;
-        });
+        this.userMultiSorting[primaryCol] = multi.filter(col => col.column != secondaryCol);
         if (!this.userMultiSorting[primaryCol].length) this.userMultiSorting = {};
       } else {
         // change direction

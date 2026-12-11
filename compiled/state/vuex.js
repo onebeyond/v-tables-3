@@ -3,13 +3,12 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = _default;
+exports.default = _default;
 var _merge = _interopRequireDefault(require("merge"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 function _default(source) {
-  var extra = source == 'server' ? serverExtra() : clientExtra();
-  return _merge["default"].recursive(true, {
+  const extra = source == 'server' ? serverExtra() : clientExtra();
+  return _merge.default.recursive(true, {
     props: {
       name: {
         type: String,
@@ -17,34 +16,34 @@ function _default(source) {
       }
     },
     computed: {
-      state: function state() {
+      state: function () {
         return this.$store.state[this.name] ? this.$store.state[this.name] : {};
       },
-      Page: function Page() {
+      Page: function () {
         return this.state.page;
       },
-      count: function count() {
+      count: function () {
         return this.state.count;
       },
-      Columns: function Columns() {
+      Columns: function () {
         return this.state.columns ? this.state.columns : [];
       },
-      tableData: function tableData() {
+      tableData: function () {
         return this.state.data ? this.state.data : [];
       },
-      page: function page() {
+      page: function () {
         return this.state.page;
       },
-      limit: function limit() {
+      limit: function () {
         return this.state.limit;
       },
-      customQueries: function customQueries() {
+      customQueries: function () {
         return this.state.customQueries;
       },
-      query: function query() {
+      query: function () {
         return this.state.query;
       },
-      orderBy: function orderBy() {
+      orderBy: function () {
         return {
           column: this.state.sortBy,
           ascending: this.state.ascending
@@ -52,43 +51,43 @@ function _default(source) {
       }
     },
     methods: {
-      commit: function commit(action, payload) {
-        return this.$store.commit("".concat(this.name, "/").concat(action), payload);
+      commit: function (action, payload) {
+        return this.$store.commit(`${this.name}/${action}`, payload);
       },
-      orderByColumn: function orderByColumn(column, ev) {
+      orderByColumn: function (column, ev) {
         if (!this.sortable(column)) return;
         if (ev.shiftKey && this.orderBy.column && this.hasMultiSort) {
           this.setUserMultiSort(column);
         } else {
           var ascending = this.orderBy.column === column ? !this.orderBy.ascending : this._initialOrderAscending(column);
           var orderBy = {
-            column: column,
-            ascending: ascending
+            column,
+            ascending
           };
           this.updateState('orderBy', orderBy);
           this.commit('SORT', orderBy);
           this.dispatch('sorted', orderBy);
         }
       },
-      setLimit: function setLimit(e) {
-        var limit = _typeof(e) === 'object' ? parseInt(e.target.value) : e;
+      setLimit: function (e) {
+        let limit = typeof e === 'object' ? parseInt(e.target.value) : e;
         this.updateState('perPage', limit);
-        this.commit("SET_LIMIT", limit);
-        this.dispatch("limit", limit);
+        this.commit(`SET_LIMIT`, limit);
+        this.dispatch(`limit`, limit);
       },
-      setOrder: function setOrder(column, ascending) {
+      setOrder: function (column, ascending) {
         this.updateState('orderBy', {
-          column: column,
-          ascending: ascending
+          column,
+          ascending
         });
         this.commit('SORT', {
-          column: column,
-          ascending: ascending
+          column,
+          ascending
         });
       },
-      setPage: function setPage(page) {
+      setPage: function (page) {
         this.dispatch('pagination', page);
-        this.commit("PAGINATE", page);
+        this.commit(`PAGINATE`, page);
       }
     }
   }, extra);
@@ -96,7 +95,7 @@ function _default(source) {
 function serverExtra() {
   return {
     methods: {
-      setData: function setData(data) {
+      setData: function (data) {
         this.commit('SET_DATA', data);
         setTimeout(function () {
           this.dispatch('loaded', data);

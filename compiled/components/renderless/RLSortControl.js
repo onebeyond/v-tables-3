@@ -3,32 +3,29 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = {
+exports.default = void 0;
+var _default = exports.default = {
   name: 'RLSortControl',
   inject: ['opts', 'column', 'theme', 'sortable', 'hasMultiSort', 'orderBy', 'userMultiSorting', 'sortableChevronClass', 'componentsOverride'],
-  render: function render() {
-    return this.$slots["default"]({
+  render() {
+    return this.$slots.default({
       opts: this.opts(),
       sortable: this.sortable(this.column()),
-      "class": "VueTables__sort-icon ".concat(this.theme.right, " ").concat(this.sortableChevronClass(this.column())),
+      class: `VueTables__sort-icon ${this.theme.right} ${this.sortableChevronClass(this.column())}`,
       sortStatus: this.sortStatus,
       override: this.componentsOverride.sortControl
     });
   },
   computed: {
-    OrderBy: function OrderBy() {
+    OrderBy() {
       return this.orderBy();
     },
-    UserMultiSorting: function UserMultiSorting() {
+    UserMultiSorting() {
       return this.userMultiSorting();
     },
-    sortStatus: function sortStatus() {
-      var _this = this;
+    sortStatus() {
       if (this.hasMultiSort && this.OrderBy.column && this.UserMultiSorting[this.OrderBy.column]) {
-        var col = this.UserMultiSorting[this.OrderBy.column].filter(function (c) {
-          return c.column === _this.column();
-        })[0];
+        var col = this.UserMultiSorting[this.OrderBy.column].filter(c => c.column === this.column())[0];
         if (col) return {
           sorted: true,
           asc: col.ascending

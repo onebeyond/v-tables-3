@@ -1,6 +1,5 @@
 "use strict";
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 module.exports = function (response) {
   var data = this.opts.responseAdapter.call(this, response);
   if (this.opts.useDrawCounter) {
@@ -18,7 +17,7 @@ module.exports = function (response) {
     this.data = data.data;
   }
   if (isNaN(data.count)) {
-    console.error("vue-tables-3: invalid 'count' property. Expected number, got ".concat(_typeof(data.count)));
+    console.error(`vue-tables-3: invalid 'count' property. Expected number, got ${typeof data.count}`);
     console.error('count equals', data.count);
     throw new Error();
   }

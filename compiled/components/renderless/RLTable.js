@@ -3,16 +3,16 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = {
+exports.default = void 0;
+var _default = exports.default = {
   name: 'RLTable',
   inject: ['opts', 'theme', 'colspan', 'slots', 'componentsOverride'],
-  render: function render() {
-    return this.$slots["default"]({
+  render() {
+    return this.$slots.default({
       opts: this.opts(),
       tableAttrs: {
         summary: this.opts().summary,
-        "class": "VueTables__table ".concat(this.opts().skin ? this.opts().skin : this.theme.table)
+        class: `VueTables__table ${this.opts().skin ? this.opts().skin : this.theme.table}`
       },
       slots: this.slots(),
       colspan: this.colspan(),

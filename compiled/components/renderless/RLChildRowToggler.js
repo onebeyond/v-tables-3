@@ -3,15 +3,15 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = {
+exports.default = void 0;
+var _default = exports.default = {
   name: 'RLChildRowToggler',
   props: ['rowId'],
   inject: ['toggleChildRow', 'opts', 'childRowTogglerClass', 'componentsOverride', 'tabIndex'],
-  render: function render(h) {
-    return this.$slots["default"]({
+  render(h) {
+    return this.$slots.default({
       opts: this.opts(),
-      "class": this.childRowTogglerClass.bind(this, this.rowId),
+      class: this.childRowTogglerClass.bind(this, this.rowId),
       toggle: this.toggleChildRow.bind(this, this.rowId),
       override: this.componentsOverride.childRowToggler,
       tabIndex: this.tabIndex()

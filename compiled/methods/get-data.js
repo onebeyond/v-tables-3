@@ -1,8 +1,8 @@
 "use strict";
 
 module.exports = function (promiseOnly) {
-  var additionalData = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-  var emitLoading = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+  let additionalData = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  let emitLoading = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
   if (!this.opts.sendInitialRequest && !this.initialRequestSent) {
     this.initialRequestSent = true;
     this.loading = true;

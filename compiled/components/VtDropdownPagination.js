@@ -3,19 +3,19 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLDropdownPagination = _interopRequireDefault(require("./renderless/RLDropdownPagination"));
 var _omit = _interopRequireDefault(require("../helpers/omit"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VTDropdownPagination',
   components: {
-    RLDropdownPagination: _RLDropdownPagination["default"]
+    RLDropdownPagination: _RLDropdownPagination.default
   },
-  render: function render() {
-    return (0, _vue.h)(_RLDropdownPagination["default"], {}, {
-      "default": function _default(props) {
+  render() {
+    return (0, _vue.h)(_RLDropdownPagination.default, {}, {
+      default: function (props) {
         var id = "VueTables__dropdown-pagination_" + props.name;
         var pages = [];
         for (var pag = 1; pag <= props.totalPages; pag++) {
@@ -24,15 +24,13 @@ var _default2 = exports["default"] = {
           }, [pag]));
         }
         return props.override ? (0, _vue.h)(props.override, {
-          props: (0, _omit["default"])(props)
+          props: (0, _omit.default)(props)
         }) : (0, _vue.createVNode)("select", {
-          "class": "".concat(props.theme.select, " dropdown-pagination"),
+          "class": `${props.theme.select} dropdown-pagination`,
           "name": "page",
           "ref": "page",
           "value": props.page,
-          "onChange": function onChange(e) {
-            return props.setPage(e.target.value);
-          },
+          "onChange": e => props.setPage(e.target.value),
           "id": id
         }, [pages]);
       }

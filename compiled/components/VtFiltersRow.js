@@ -3,25 +3,25 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLFiltersRow = _interopRequireDefault(require("./renderless/RLFiltersRow"));
 var _VtTextFilter = _interopRequireDefault(require("./VtTextFilter"));
 var _VtListFilter = _interopRequireDefault(require("./VtListFilter"));
 var _VtDateFilter = _interopRequireDefault(require("./VtDateFilter"));
 var _omit = _interopRequireDefault(require("../helpers/omit"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VtFiltersRow',
   components: {
-    RLFiltersRow: _RLFiltersRow["default"],
-    VtTextFilter: _VtTextFilter["default"],
-    VtListFilter: _VtListFilter["default"],
-    VtDateFilter: _VtDateFilter["default"]
+    RLFiltersRow: _RLFiltersRow.default,
+    VtTextFilter: _VtTextFilter.default,
+    VtListFilter: _VtListFilter.default,
+    VtDateFilter: _VtDateFilter.default
   },
-  render: function render() {
-    return (0, _vue.h)(_RLFiltersRow["default"], {}, {
-      "default": function _default(props) {
+  render() {
+    return (0, _vue.h)(_RLFiltersRow.default, {}, {
+      default: function (props) {
         var filters = [];
         if (props.opts.selectable.mode) {
           filters.push((0, _vue.createVNode)("th", {
@@ -29,15 +29,15 @@ var _default2 = exports["default"] = {
           }, null));
         }
         if (props.hasChildRow && props.opts.childRowTogglerFirst && props.opts.showChildRowToggler) filters.push((0, _vue.createVNode)("th", null, null));
-        props.columns.map(function (column) {
+        props.columns.map(column => {
           var filter = '';
           if (props.filterable(column)) {
             filter = (0, _vue.h)(props.filterType(column), {
-              column: column
+              column
             });
           }
-          if (typeof props.slots["filter__".concat(column)] !== 'undefined') {
-            filter = filter ? (0, _vue.createVNode)("div", null, [filter, props.slots["filter__".concat(column)]()]) : props.slots["filter__".concat(column)]();
+          if (typeof props.slots[`filter__${column}`] !== 'undefined') {
+            filter = filter ? (0, _vue.createVNode)("div", null, [filter, props.slots[`filter__${column}`]()]) : props.slots[`filter__${column}`]();
           }
 
           // keyed by column so that hiding/showing a column doesn't make Vue reuse another
@@ -51,7 +51,7 @@ var _default2 = exports["default"] = {
         });
         if (props.hasChildRow && !props.opts.childRowTogglerFirst && props.opts.showChildRowToggler) filters.push((0, _vue.createVNode)("th", null, null));
         return props.override ? (0, _vue.h)(props.override, {
-          props: (0, _omit["default"])(props)
+          props: (0, _omit.default)(props)
         }) : (0, _vue.createVNode)("tr", {
           "class": "VueTables__filters-row"
         }, [filters]);

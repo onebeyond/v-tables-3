@@ -3,33 +3,31 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLColumnsDropdown = _interopRequireDefault(require("./renderless/RLColumnsDropdown"));
 var _dropdownWrapper = _interopRequireDefault(require("./dropdown-wrapper"));
 var _omit = _interopRequireDefault(require("../helpers/omit"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VtColumnsDropdown',
   components: {
-    RLColumnsDropdown: _RLColumnsDropdown["default"]
+    RLColumnsDropdown: _RLColumnsDropdown.default
   },
-  render: function render() {
-    return (0, _vue.h)(_RLColumnsDropdown["default"], {}, {
-      "default": function _default(props) {
+  render() {
+    return (0, _vue.h)(_RLColumnsDropdown.default, {}, {
+      default: function (props) {
         if (props.override) {
           return (0, _vue.h)(props.override, {
-            props: (0, _omit["default"])(props)
+            props: (0, _omit.default)(props)
           });
         }
         var content;
-        var cols = props.origColumns.map(function (column) {
+        var cols = props.origColumns.map(column => {
           content = (0, _vue.createVNode)("a", {
             "class": props.theme.dropdown.item,
             "href": "#",
-            "onClick": function onClick() {
-              return props.toggleColumn(column);
-            }
+            "onClick": () => props.toggleColumn(column)
           }, [(0, _vue.createVNode)("input", {
             "type": "checkbox",
             "value": column,
@@ -42,13 +40,13 @@ var _default2 = exports["default"] = {
           "class": "VueTables__columns-dropdown"
         }, [(0, _vue.createVNode)("button", {
           "type": "button",
-          "class": "".concat(props.theme.button, " ").concat(props.theme.dropdown.trigger),
+          "class": `${props.theme.button} ${props.theme.dropdown.trigger}`,
           "onClick": props.toggleColumnsDropdown
         }, [props.display('columns'), (0, _vue.createVNode)("span", {
-          "class": "".concat(props.theme.icon, " ").concat(props.theme.small)
+          "class": `${props.theme.icon} ${props.theme.small}`
         }, [(0, _vue.createVNode)("i", {
           "class": props.theme.dropdown.caret
-        }, null)])]), (0, _dropdownWrapper["default"])(_vue.h, props.theme.dropdown, cols, props.displayColumnsDropdown)]);
+        }, null)])]), (0, _dropdownWrapper.default)(_vue.h, props.theme.dropdown, cols, props.displayColumnsDropdown)]);
       }
     });
   }

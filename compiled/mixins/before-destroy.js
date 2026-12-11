@@ -3,7 +3,6 @@
 // import EventBus from '../bus';
 
 module.exports = function () {
-  var _this = this;
   var el;
 
   // if (this.opts.destroyEventBus) {
@@ -15,8 +14,8 @@ module.exports = function () {
     this.$store.unregisterModule(this.name);
   }
   if (this.opts.filterByColumn) {
-    this.datepickerColumns.forEach(function (column) {
-      el = $(_this.$el).find("#VueTables__" + $.escapeSelector(column) + "-filter").data('daterangepicker');
+    this.datepickerColumns.forEach(column => {
+      el = $(this.$el).find("#VueTables__" + $.escapeSelector(column) + "-filter").data('daterangepicker');
       if (el) el.remove();
     });
   }

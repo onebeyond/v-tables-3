@@ -13,19 +13,17 @@ module.exports = {
   colspan: require('../computed/colspan'),
   hasGenericFilter: require('../computed/has-generic-filter'),
   perPageValues: require('../computed/per-page-values'),
-  filtersCount: function filtersCount() {
-    return this.opts.filterByColumn ? Object.values(this.query).filter(function (val) {
-      return !!val;
-    }).length : !!this.query ? 1 : 0;
+  filtersCount: function () {
+    return this.opts.filterByColumn ? Object.values(this.query).filter(val => !!val).length : !!this.query ? 1 : 0;
   },
-  stateKey: function stateKey() {
+  stateKey() {
     var key = this.name ? this.name : this.id;
     return 'vuetables_' + key;
   },
-  Page: function Page() {
+  Page: function () {
     return this.page;
   },
-  tabIndex: function tabIndex() {
+  tabIndex() {
     return this.opts.tabbable ? 0 : -1;
   }
 };

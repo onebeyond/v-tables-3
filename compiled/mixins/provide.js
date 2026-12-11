@@ -1,75 +1,44 @@
 "use strict";
 
 module.exports = function () {
-  var _this = this;
   return {
-    count: function count() {
-      return _this.count;
-    },
+    count: () => this.count,
     rowWasClicked: this.rowWasClicked,
     render: this.render,
     groupBy: this.groupBy,
-    opts: function opts() {
-      return _this.opts;
-    },
-    limit: function limit() {
-      return _this.limit;
-    },
+    opts: () => this.opts,
+    limit: () => this.limit,
     setLimit: this.setLimit,
-    perPageValues: function perPageValues() {
-      return _this.perPageValues;
-    },
-    page: function page() {
-      return _this.page;
-    },
+    perPageValues: () => this.perPageValues,
+    page: () => this.page,
     id: this.id,
     theme: this.theme,
     display: this.display,
     origColumns: this.columns,
-    allColumns: function allColumns() {
-      return _this.allColumns;
-    },
+    allColumns: () => this.allColumns,
     sortableClass: this.sortableClass,
     getHeadingTooltip: this.getHeadingTooltip,
     getHeading: this.getHeading,
     sortable: this.sortable,
     sortableChevronClass: this.sortableChevronClass,
     orderByColumn: this.orderByColumn,
-    allFilteredData: function allFilteredData() {
-      return _this.allFilteredData;
-    },
-    filteredData: function filteredData() {
-      return _this.filteredData;
-    },
-    tableData: function tableData() {
-      return _this.tableData;
-    },
+    allFilteredData: () => this.allFilteredData,
+    filteredData: () => this.filteredData,
+    tableData: () => this.tableData,
     source: this.source,
-    colspan: function colspan() {
-      return _this.colspan;
-    },
+    colspan: () => this.colspan,
     setEditingCell: this._setEditingCell,
     revertValue: this._revertValue,
     updateValue: this._updateValue,
-    editing: function editing() {
-      return _this.editing;
-    },
-    hasChildRow: function hasChildRow() {
-      return _this.hasChildRow;
-    },
+    editing: () => this.editing,
+    hasChildRow: () => this.hasChildRow,
     getChildRowTemplate: this._getChildRowTemplate,
-    openChildRows: function openChildRows() {
-      return _this.openChildRows;
-    },
+    openChildRows: () => this.openChildRows,
     vuex: this.vuex,
     name: this.name,
     setPage: this.setPage,
-    totalPages: function totalPages() {
-      return _this.totalPages;
-    },
-    query: function query() {
-      return _this.query;
-    },
+    totalPages: () => this.totalPages,
+    query: () => this.query,
     filterable: this.filterable,
     filterType: this._filterType,
     columnClass: this.columnClass,
@@ -78,9 +47,7 @@ module.exports = function () {
     onlyColumn: this._onlyColumn,
     toggleColumn: this.toggleColumn,
     toggleColumnsDropdown: this._toggleColumnsDropdown,
-    displayColumnsDropdown: function displayColumnsDropdown() {
-      return _this.displayColumnsDropdown;
-    },
+    displayColumnsDropdown: () => this.displayColumnsDropdown,
     childRowTogglerClass: this.childRowTogglerClass,
     toggleChildRow: this.toggleChildRow,
     componentsOverride: this.componentsOverride,
@@ -90,40 +57,26 @@ module.exports = function () {
     groupToggleIcon: this.groupToggleIcon,
     getGroupSlot: this.getGroupSlot,
     toggleGroupDirection: this._toggleGroupDirection,
-    collapsedGroups: function collapsedGroups() {
-      return _this.collapsedGroups;
-    },
-    userMultiSorting: function userMultiSorting() {
-      return _this.userMultiSorting;
-    },
+    collapsedGroups: () => this.collapsedGroups,
+    userMultiSorting: () => this.userMultiSorting,
     hasMultiSort: this.hasMultiSort,
-    orderBy: function orderBy() {
-      return _this.orderBy;
-    },
+    orderBy: () => this.orderBy,
     isListFilter: this.isListFilter,
     optionText: this.optionText,
     dateFormat: this.dateFormat,
     formatDate: this.formatDate,
-    tabIndex: function tabIndex() {
-      return _this.tabIndex;
-    },
+    tabIndex: () => this.tabIndex,
     toggleRowSelection: this.toggleRowSelection,
     toggleAllRows: this.toggleAllRows,
     isRowSelected: this.isRowSelected,
-    loading: function loading() {
-      return _this.loading;
+    loading: () => this.loading,
+    loadingError: () => this.loadingError,
+    initialRequestSent: () => this.initialRequestSent,
+    setRef: (key, el) => {
+      this.refs[key] = el;
     },
-    loadingError: function loadingError() {
-      return _this.loadingError;
-    },
-    initialRequestSent: function initialRequestSent() {
-      return _this.initialRequestSent;
-    },
-    setRef: function setRef(key, el) {
-      _this.refs[key] = el;
-    },
-    setFilterRef: function setFilterRef(key, el) {
-      _this.refs.filters[key] = el;
+    setFilterRef: (key, el) => {
+      this.refs.filters[key] = el;
     }
   };
 };

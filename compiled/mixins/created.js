@@ -1,7 +1,7 @@
 "use strict";
 
 var is_empty = require('../helpers/is-empty');
-var registerVuexModule = require('../state/register-module');
+let registerVuexModule = require('../state/register-module');
 module.exports = function (self) {
   if (self.vuex) {
     registerVuexModule(self);

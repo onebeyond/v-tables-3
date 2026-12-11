@@ -1,7 +1,7 @@
 "use strict";
 
 module.exports = function (column, ascending) {
-  var multiIndex = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : -1;
+  let multiIndex = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : -1;
   var sort = this.defaultSort;
   var multiSort = this.userMultiSorting[this.currentlySorting.column] ? this.userMultiSorting[this.currentlySorting.column] : this.opts.multiSorting[this.currentlySorting.column];
   var asc = this.currentlySorting.ascending;

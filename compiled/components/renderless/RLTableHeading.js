@@ -3,40 +3,36 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var getThStyle = require('../../mixins/get-th-style');
-var _default = exports["default"] = {
+var _default = exports.default = {
   name: 'RLTableHeading',
   props: ['column'],
-  provide: function provide() {
-    var _this = this;
+  provide() {
     return {
-      column: function column() {
-        return _this.column;
-      }
+      column: () => this.column
     };
   },
   inject: ['opts', 'theme', 'sortableClass', 'getHeadingTooltip', 'getHeading', 'orderByColumn', 'componentsOverride', 'tabIndex'],
   mixins: [getThStyle],
-  render: function render(h) {
-    var _this2 = this;
-    return this.$slots["default"]({
+  render(h) {
+    return this.$slots.default({
       opts: this.opts(),
       thAttrs: {
-        "class": this.getClasses(),
+        class: this.getClasses(),
         tabIndex: this.tabIndex(),
         style: this.getThStyle(),
         title: this.getHeadingTooltip(this.column)
       },
       thEvents: {
-        keypress: function keypress(e) {
+        keypress: e => {
           if (e.key === "Enter") {
-            _this2.orderByColumn(_this2.column, e);
+            this.orderByColumn(this.column, e);
           }
         },
-        click: function click(e) {
+        click: e => {
           if (e.target.className !== "resize-handle") {
-            _this2.orderByColumn(_this2.column, e);
+            this.orderByColumn(this.column, e);
           }
         }
       },
@@ -48,7 +44,7 @@ var _default = exports["default"] = {
     });
   },
   methods: {
-    getClasses: function getClasses() {
+    getClasses() {
       var cls = this.sortableClass(this.column);
       if (this.theme.th) {
         cls += ' ' + this.theme.th;

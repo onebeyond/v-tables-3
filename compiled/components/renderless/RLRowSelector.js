@@ -3,12 +3,12 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = {
+exports.default = void 0;
+var _default = exports.default = {
   name: 'RLRowSelector',
   inject: ['opts', 'theme', 'colspan', 'slots', 'toggleRowSelection', 'isRowSelected', 'componentsOverride', 'row', 'index'],
-  render: function render() {
-    return this.$slots["default"]({
+  render() {
+    return this.$slots.default({
       tdClass: this.theme.td,
       mode: this.opts().selectable.mode,
       type: this.opts().selectable.mode === 'single' ? 'radio' : 'checkbox',

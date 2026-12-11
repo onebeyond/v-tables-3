@@ -10,8 +10,8 @@
  * @param {boolean} setrecursively - If true, will set value of non-existing path as well.
  */
 module.exports = function setDeep(obj, path, value) {
-  var setrecursively = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
-  path.reduce(function (a, b, level) {
+  let setrecursively = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+  path.reduce((a, b, level) => {
     if (setrecursively && typeof a[b] === "undefined" && level !== path.length) {
       a[b] = {};
       return a[b];

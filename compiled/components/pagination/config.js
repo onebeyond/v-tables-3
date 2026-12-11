@@ -3,8 +3,8 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = function _default() {
+exports.default = void 0;
+var _default = () => {
   return {
     format: true,
     chunk: 10,
@@ -24,3 +24,4 @@ var _default = exports["default"] = function _default() {
     }
   };
 };
+exports.default = _default;

@@ -3,31 +3,31 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLPerPageSelector = _interopRequireDefault(require("./renderless/RLPerPageSelector"));
 var _omit = _interopRequireDefault(require("../helpers/omit"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VtPerPageSelector',
   components: {
-    RLPerPageSelector: _RLPerPageSelector["default"]
+    RLPerPageSelector: _RLPerPageSelector.default
   },
-  render: function render() {
-    return (0, _vue.h)(_RLPerPageSelector["default"], {}, {
-      "default": function _default(props) {
+  render() {
+    return (0, _vue.h)(_RLPerPageSelector.default, {}, {
+      default: function (props) {
         return props.override ? (0, _vue.h)(props.override, {
-          props: (0, _omit["default"])(props)
+          props: (0, _omit.default)(props)
         }) : (0, _vue.createVNode)("div", {
           "class": "VueTables__limit-field"
         }, [(0, _vue.createVNode)("label", {
           "class": props.labelClass,
-          "for": "VueTables__limit_".concat(props.id)
+          "for": `VueTables__limit_${props.id}`
         }, [props.display('limit')]), (0, _vue.createVNode)("select", {
           "id": props.selectAttrs.id,
-          "class": props.selectAttrs["class"],
+          "class": props.selectAttrs.class,
           "onChange": props.selectEvents.change
-        }, [props.perPageValues.map(function (val) {
+        }, [props.perPageValues.map(val => {
           return (0, _vue.createVNode)("option", {
             "value": val,
             "selected": val === props.selectAttrs.value

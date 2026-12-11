@@ -1,8 +1,8 @@
 "use strict";
 
 module.exports = function () {
-  var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-  var sendRequest = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+  let params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+  let sendRequest = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
   if (params.page) {
     this.setPage(params.page, true);
   }

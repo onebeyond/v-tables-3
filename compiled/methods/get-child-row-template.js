@@ -5,10 +5,10 @@ var childRowRegistry = require('../helpers/child-row-registry');
 module.exports = function (row, index, scopedSlot) {
   // scoped slot
   if (scopedSlot) return scopedSlot({
-    row: row,
-    index: index
+    row,
+    index
   });
-  var childRow = this.opts.childRow;
+  let childRow = this.opts.childRow;
 
   // function
   if (typeof childRow === 'function') return childRow.apply(this, [_vue.h, row]);
@@ -20,7 +20,7 @@ module.exports = function (row, index, scopedSlot) {
     data: row,
     // register the instance so it can be returned by `getOpenChildRows`.
     // Vue calls the ref with null when the component is unmounted
-    ref: function ref(instance) {
+    ref: instance => {
       if (instance) {
         registry[id] = instance;
       } else {

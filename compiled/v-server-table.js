@@ -3,26 +3,26 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = install;
+exports.default = install;
 var _merge = _interopRequireDefault(require("merge"));
-var _data2 = _interopRequireDefault(require("./state/data"));
+var _data = _interopRequireDefault(require("./state/data"));
 var _vuex = _interopRequireDefault(require("./state/vuex"));
 var _normal = _interopRequireDefault(require("./state/normal"));
 var _table = _interopRequireDefault(require("./table"));
 var _resizeableColumns = _interopRequireDefault(require("./helpers/resizeable-columns"));
 var _VtServerTable = _interopRequireDefault(require("./components/VtServerTable"));
 var _themes = _interopRequireDefault(require("./themes/themes"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _data = require("./mixins/data");
-var _created = require("./mixins/created");
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var data = require("./mixins/data");
+var created = require("./mixins/created");
 var provide = require("./mixins/provide");
 function install(app, globalOptions) {
-  var theme = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "bootstrap3";
-  var componentsOverride = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
-  var themeOverride = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : {};
+  let theme = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "bootstrap3";
+  let componentsOverride = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+  let themeOverride = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : {};
   var useVuex = false;
-  var state = useVuex ? (0, _vuex["default"])("server") : (0, _normal["default"])();
-  var server = _merge["default"].recursive(true, (0, _table["default"])(), {
+  let state = useVuex ? (0, _vuex.default)("server") : (0, _normal.default)();
+  var server = _merge.default.recursive(true, (0, _table.default)(), {
     name: "r-l-server-table",
     render: require('./components/renderless/RLDataTable'),
     props: {
@@ -40,17 +40,17 @@ function install(app, globalOptions) {
       options: {
         type: Object,
         required: false,
-        "default": function _default() {
+        default: function () {
           return {};
         }
       }
     },
-    provide: provide,
-    created: function created() {
+    provide,
+    created: function () {
       if (!this.opts.requestFunction && !this.url) {
         throw 'vue-tables-3: you must provide either a "url" prop or a custom request function. Aborting';
       }
-      _created(this);
+      created(this);
       if (!this.vuex) {
         this.query = this.initQuery();
         this.initOrderBy();
@@ -72,10 +72,10 @@ function install(app, globalOptions) {
         this.loading = false;
       }
     },
-    mounted: function mounted() {
+    mounted: function () {
       this._setFiltersDOM(this.query);
       if (this.opts.resizableColumns) {
-        (0, _resizeableColumns["default"])(this.refs.table, this.hasChildRow, this.opts.childRowTogglerFirst, this.resizableColumns, this.opts.stickyHeader);
+        (0, _resizeableColumns.default)(this.refs.table, this.hasChildRow, this.opts.childRowTogglerFirst, this.resizableColumns, this.opts.stickyHeader);
       }
 
       // this._setColumnsDropdownCloseListener();
@@ -84,16 +84,16 @@ function install(app, globalOptions) {
       this.registerServerFilters();
       if (this.options.initialPage) this.setPage(this.options.initialPage, true);
     },
-    data: function data() {
-      var Theme = typeof theme === 'string' ? _themes["default"][theme] : theme();
-      return _merge["default"].recursive(_data(), {
+    data: function () {
+      var Theme = typeof theme === 'string' ? _themes.default[theme] : theme();
+      return _merge.default.recursive(data(), {
         source: "server",
         loading: true,
         lastKeyStrokeAt: false,
-        globalOptions: globalOptions,
-        componentsOverride: componentsOverride,
-        theme: _merge["default"].recursive(Theme, themeOverride)
-      }, (0, _data2["default"])(useVuex, "server", this.options.initialPage));
+        globalOptions,
+        componentsOverride,
+        theme: _merge.default.recursive(Theme, themeOverride)
+      }, (0, _data.default)(useVuex, "server", this.options.initialPage));
     },
     methods: {
       refresh: require("./methods/refresh"),
@@ -103,8 +103,7 @@ function install(app, globalOptions) {
       registerServerFilters: require("./methods/register-server-filters"),
       getRequestParams: require("./methods/get-request-params"),
       setRequestParams: require("./methods/set-request-params"),
-      loadState: function loadState() {
-        var _this = this;
+      loadState() {
         if (!this.opts.saveState) return;
         if (!this.storage.getItem(this.stateKey)) {
           this.initState();
@@ -128,33 +127,33 @@ function install(app, globalOptions) {
           this.orderBy = state.orderBy;
         }
         if (!this.opts.pagination.dropdown && this.$refs.pagination) {
-          setTimeout(function () {
-            _this.$refs.pagination.Page = state.page;
+          setTimeout(() => {
+            this.$refs.pagination.Page = state.page;
           }, 0);
         }
         if (this.opts.filterable) {
-          setTimeout(function () {
-            _this._setFiltersDOM(state.query);
+          setTimeout(() => {
+            this._setFiltersDOM(state.query);
           }, 0);
         }
         this.activeState = true;
       }
     },
     watch: {
-      url: function url() {
+      url() {
         this.refresh();
       }
     },
     computed: {
       totalPages: require("./computed/total-pages"),
       filteredQuery: require("./computed/filtered-query"),
-      hasMultiSort: function hasMultiSort() {
+      hasMultiSort() {
         return this.opts.serverMultiSorting;
       }
     }
   }, state);
-  var comp = (0, _VtServerTable["default"])(server);
+  const comp = (0, _VtServerTable.default)(server);
   app.component("v-server-table", comp);
-  return _VtServerTable["default"];
+  return _VtServerTable.default;
 }
 ;

@@ -3,14 +3,14 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var getThStyle = require('../../mixins/get-th-style');
-var _default = exports["default"] = {
+var _default = exports.default = {
   name: 'RLHeadingRow',
   inject: ['opts', 'theme', 'hasChildRow', 'allColumns', 'toggleAllRows', 'componentsOverride'],
   mixins: [getThStyle],
-  render: function render() {
-    return this.$slots["default"]({
+  render() {
+    return this.$slots.default({
       override: this.componentsOverride.headingsRow,
       theme: this.theme,
       opts: this.opts(),

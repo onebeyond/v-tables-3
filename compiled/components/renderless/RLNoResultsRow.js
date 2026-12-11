@@ -3,19 +3,19 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = {
+exports.default = void 0;
+var _default = exports.default = {
   name: 'RLNoResultsRow',
   inject: ['colspan', 'display', 'theme', 'componentsOverride', 'loading', 'loadingError', 'initialRequestSent', 'tabIndex', 'opts'],
-  render: function render() {
-    return this.$slots["default"]({
+  render() {
+    return this.$slots.default({
       opts: this.opts(),
       colspan: this.colspan(),
       loading: this.loading(),
       loadingError: this.loadingError(),
       display: this.display,
       tabIndex: this.tabIndex(),
-      "class": this.getClass(),
+      class: this.getClass(),
       tdClass: this.theme.td,
       initialRequestSent: this.initialRequestSent(),
       message: this.display(this.message),
@@ -23,7 +23,7 @@ var _default = exports["default"] = {
     });
   },
   methods: {
-    getClass: function getClass() {
+    getClass() {
       if (this.loadingError()) {
         return 'VueTables__error';
       }
@@ -34,7 +34,7 @@ var _default = exports["default"] = {
     }
   },
   computed: {
-    message: function message() {
+    message() {
       if (this.loadingError()) {
         return 'loadingError';
       }

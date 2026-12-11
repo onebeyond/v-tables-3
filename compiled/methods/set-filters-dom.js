@@ -1,12 +1,11 @@
 "use strict";
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 module.exports = function (query) {
   var el;
   if (this.opts.filterByColumn) {
     for (var column in query) {
       if (this.isDateFilter(column)) {
-        if (query[column] && _typeof(query[column]) === 'object') {
+        if (query[column] && typeof query[column] === 'object') {
           var start = typeof query[column].start === 'string' ? moment(query[column].start, 'YYYY-MM-DD') : query[column].start;
           var end = typeof query[column].end === 'string' ? moment(query[column].end, 'YYYY-MM-DD') : query[column].end;
           this._setDatepickerText(column, start, end);
@@ -21,7 +20,7 @@ module.exports = function (query) {
       if (el) {
         el.value = query[column];
       } else if (this.columns.indexOf(column) === -1) {
-        console.error("vue-tables-3: Error in setting filter value. Column '".concat(column, "' does not exist."));
+        console.error(`vue-tables-3: Error in setting filter value. Column '${column}' does not exist.`);
       }
     }
   } else {

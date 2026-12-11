@@ -3,29 +3,26 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
-var _default = exports["default"] = {
+exports.default = void 0;
+var _default = exports.default = {
   name: 'RLTableRow',
   props: ['row', 'index'],
   inject: ['allColumns', 'opts', 'rowWasClicked', 'hasChildRow', 'theme', 'componentsOverride', 'isRowSelected'],
-  provide: function provide() {
-    var _this = this;
+  provide() {
     return {
-      row: function row() {
-        return _this.row;
-      },
+      row: () => this.row,
       index: this.index
     };
   },
-  render: function render() {
-    return this.$slots["default"]({
+  render() {
+    return this.$slots.default({
       opts: this.opts(),
       columns: this.allColumns(),
       hasChildRow: this.hasChildRow(),
       selectable: this.opts().selectable.mode && !this.opts().selectable.programmatic,
       rowId: this.row[this.opts().uniqueKey],
       rowAttrs: {
-        "class": this.getClass(),
+        class: this.getClass(),
         attrs: this.opts().rowAttributesCallback ? this.opts().rowAttributesCallback(this.row) : {}
       },
       rowEvents: {
@@ -37,7 +34,7 @@ var _default = exports["default"] = {
     });
   },
   methods: {
-    getClass: function getClass() {
+    getClass() {
       var cls = [];
       if (this.opts().rowClassCallback) {
         cls.push(this.opts().rowClassCallback(this.row));

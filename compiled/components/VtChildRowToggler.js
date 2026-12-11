@@ -3,34 +3,34 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLChildRowToggler = _interopRequireDefault(require("./renderless/RLChildRowToggler"));
 var _omit = _interopRequireDefault(require("../helpers/omit"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VtChildRowToggler',
   props: ['rowId'],
   components: {
-    RLChildRowToggler: _RLChildRowToggler["default"]
+    RLChildRowToggler: _RLChildRowToggler.default
   },
-  render: function render() {
-    return (0, _vue.h)(_RLChildRowToggler["default"], {
+  render() {
+    return (0, _vue.h)(_RLChildRowToggler.default, {
       rowId: this.rowId
     }, {
-      "default": function _default(props) {
+      default: function (props) {
         return props.override ? (0, _vue.h)(props.override, {
-          props: (0, _omit["default"])(props)
+          props: (0, _omit.default)(props)
         }) : (0, _vue.createVNode)("td", {
           "tabindex": props.tabIndex,
-          "onKeypress": function onKeypress(e) {
+          "onKeypress": e => {
             if (e.key === 'Enter') {
               props.toggle();
             }
           },
           "onClick": props.toggle
         }, [(0, _vue.createVNode)("span", {
-          "class": "VueTables__child-row-toggler " + props["class"]()
+          "class": `VueTables__child-row-toggler ` + props.class()
         }, null)]);
       }
     });

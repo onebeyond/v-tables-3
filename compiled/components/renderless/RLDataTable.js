@@ -1,8 +1,7 @@
 "use strict";
 
 module.exports = function () {
-  var _this = this;
-  return this.$slots["default"]({
+  return this.$slots.default({
     source: this.source,
     theme: this.theme,
     opts: this.opts,
@@ -14,12 +13,12 @@ module.exports = function () {
     virtualPagination: this.opts.pagination.virtual,
     loading: this.loading,
     override: this.componentsOverride.dataTable,
-    styles: function styles() {
+    styles: () => {
       var cls = [];
-      if (_this.opts.pagination.virtual || _this.opts.stickyHeader) {
+      if (this.opts.pagination.virtual || this.opts.stickyHeader) {
         cls.push('overflow-x:unset');
       }
-      if (_this.opts.pagination.virtual) {
+      if (this.opts.pagination.virtual) {
         cls.push('overflow-y:scroll');
       }
       return cls.join(';');

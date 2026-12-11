@@ -3,48 +3,47 @@
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports["default"] = void 0;
+exports.default = void 0;
 var _vue = require("vue");
 var _RLListFilter = _interopRequireDefault(require("./renderless/RLListFilter"));
 var _omit = _interopRequireDefault(require("../helpers/omit"));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
-var _default2 = exports["default"] = {
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+var _default = exports.default = {
   name: 'VtListFilter',
   inject: ['setFilterRef'],
   props: ['column'],
   components: {
-    RLListFilter: _RLListFilter["default"]
+    RLListFilter: _RLListFilter.default
   },
-  setup: function setup() {
-    var filter = (0, _vue.ref)(null);
+  setup() {
+    const filter = (0, _vue.ref)(null);
     return {
-      filter: filter
+      filter
     };
   },
-  mounted: function mounted() {
+  mounted() {
     this.setFilterRef(this.column, this.$refs.filter);
   },
-  render: function render() {
-    var _this = this;
-    return (0, _vue.h)(_RLListFilter["default"], {
+  render() {
+    return (0, _vue.h)(_RLListFilter.default, {
       column: this.column
     }, {
-      "default": function _default(props) {
+      default: props => {
         var options = [];
-        var selected;
-        props.items.map(function (option) {
-          selected = String(option.id) === String(props.query[_this.column]) && props.query[_this.column] !== '';
+        let selected;
+        props.items.map(option => {
+          selected = String(option.id) === String(props.query[this.column]) && props.query[this.column] !== '';
           options.push((0, _vue.createVNode)("option", {
             "value": option.id,
             "selected": selected
           }, [option.text]));
         });
         return props.override ? (0, _vue.h)(props.override, {
-          props: (0, _omit["default"])(props)
+          props: (0, _omit.default)(props)
         }) : (0, _vue.createVNode)("div", {
           "class": "VueTables__list-filter",
           "ref": "filter",
-          "id": 'VueTables__' + _this.column + '-filter'
+          "id": 'VueTables__' + this.column + '-filter'
         }, [(0, _vue.createVNode)("select", {
           "class": props.theme.select,
           "onChange": props.search(false),

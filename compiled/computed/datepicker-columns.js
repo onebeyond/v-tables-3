@@ -1,6 +1,6 @@
 "use strict";
 
-var intersect = require('array-intersect')["default"];
+var intersect = require('array-intersect').default;
 module.exports = function () {
   if (this.opts.filterable === true) {
     return this.opts.dateColumns;

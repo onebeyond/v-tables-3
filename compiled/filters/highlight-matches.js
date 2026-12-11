@@ -5,7 +5,7 @@ module.exports = function (value, column, h) {
   if (!query) return value;
   query = new RegExp("(" + escapeRegex(query) + ")", "i");
   return h("span", {
-    "class": 'VueTables__highlight'
+    class: 'VueTables__highlight'
   }, matches(value, query, h));
 };
 function matches(value, query, h) {
