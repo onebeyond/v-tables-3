@@ -9,8 +9,8 @@
 </template>
 
 <script>
-    import VtHeadingsRow from "v-tables-3/compiled/components/VtHeadingsRow";
-    import VtFiltersRow from "v-tables-3/compiled/components/VtFiltersRow";
+    import VtHeadingsRow from "@onebeyond/v-tables-3/compiled/components/VtHeadingsRow";
+    import VtFiltersRow from "@onebeyond/v-tables-3/compiled/components/VtFiltersRow";
 
     // The slots you pass to the table (prependHead, beforeFilters, afterFilters) arrive as functions:
     // this renders one, or nothing when the slot wasn't passed

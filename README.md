@@ -1,4 +1,4 @@
-# v-tables-3
+# @onebeyond/v-tables-3
 
 Data table components for Vue 3, with a client table (the data is in memory) and a server table (the data is
 fetched from a URL). Both support sorting, filtering (global and per column), pagination, child rows, row
@@ -8,19 +8,17 @@ This is a port of [vue-tables-2](https://github.com/matfish2/vue-tables-2) by Ma
 
 ## Installation
 
-The package isn't published to the npm registry under its own name yet, so install it from this repository:
-
 ```shell
-npm install github:onebeyond/v-tables-3#vue3
+npm install @onebeyond/v-tables-3 vue
 ```
 
-It needs Vue 3 and is compiled for Chrome 87, Edge 88, Firefox 78 and Safari 14 or newer.
+It needs Vue 3 (a peer dependency) and is compiled for Chrome 87, Edge 88, Firefox 78 and Safari 14 or newer.
 
 ## Usage
 
 ```js
 import {createApp} from 'vue'
-import {ClientTable, ServerTable} from 'v-tables-3'
+import {ClientTable, ServerTable} from '@onebeyond/v-tables-3'
 
 const app = createApp(App)
 

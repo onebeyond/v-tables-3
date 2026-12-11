@@ -10,7 +10,7 @@
 </template>
 
 <script>
-    import VtSortControl from "v-tables-3/compiled/components/VtSortControl";
+    import VtSortControl from "@onebeyond/v-tables-3/compiled/components/VtSortControl";
 
     // `props.heading` is the heading's text, or vnodes when a heading function or slot renders it
     const HeadingContent = ({content}) => content

@@ -10,8 +10,8 @@
 </template>
 
 <script>
-    import VtTableHead from 'v-tables-3/compiled/components/VtTableHead'
-    import VtTableBody from 'v-tables-3/compiled/components/VtTableBody'
+    import VtTableHead from '@onebeyond/v-tables-3/compiled/components/VtTableHead'
+    import VtTableBody from '@onebeyond/v-tables-3/compiled/components/VtTableBody'
 
     // The slots you pass to the table (beforeBody, afterBody) arrive as functions: this
     // renders one, or nothing when the slot wasn't passed

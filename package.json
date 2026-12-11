@@ -1,5 +1,5 @@
 {
-  "name": "v-tables-3",
+  "name": "@onebeyond/v-tables-3",
   "description": "Client and server data table components for Vue 3",
   "version": "0.5.0",
   "keywords": [
@@ -29,8 +29,13 @@
     "debounce": "^1.1",
     "lodash.clonedeep": "^4.5.0",
     "merge": "^2.1.1",
-    "mitt": "^2.1.0",
+    "mitt": "^2.1.0"
+  },
+  "peerDependencies": {
     "vue": "^3.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "compile": "babel lib -d compiled --delete-dir-on-start",
@@ -60,7 +65,8 @@
     "mock-local-storage": "^1.0.5",
     "moment": "^2.19.2",
     "moxios": "^0.4.0",
-    "sinon": "^22.1.0"
+    "sinon": "^22.1.0",
+    "vue": "^3.5.0"
   },
   "devEngines": {
     "runtime": {

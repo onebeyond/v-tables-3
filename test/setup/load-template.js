@@ -33,7 +33,7 @@ export default function loadTemplate(file) {
 		+ '\n' + template.code
 		+ '\n__component.render = render;\nexport default __component;'
 
-	const {code} = transformSync(source.replace(/(['"])v-tables-3\/compiled\//g, `$1${libDir}/`), {
+	const {code} = transformSync(source.replace(/(['"])@onebeyond\/v-tables-3\/compiled\//g, `$1${libDir}/`), {
 		filename,
 		babelrc: false,
 		configFile: false,

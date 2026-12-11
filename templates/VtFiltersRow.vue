@@ -14,9 +14,9 @@
 </template>
 
 <script>
-    import VtDateFilter from 'v-tables-3/compiled/components/VtDateFilter'
-    import VtListFilter from 'v-tables-3/compiled/components/VtListFilter'
-    import VtTextFilter from 'v-tables-3/compiled/components/VtTextFilter'
+    import VtDateFilter from '@onebeyond/v-tables-3/compiled/components/VtDateFilter'
+    import VtListFilter from '@onebeyond/v-tables-3/compiled/components/VtListFilter'
+    import VtTextFilter from '@onebeyond/v-tables-3/compiled/components/VtTextFilter'
 
     // The `filter__<column>` slots you pass to the table arrive as functions: this renders one,
     // or nothing when the slot wasn't passed

@@ -9,8 +9,8 @@
 </template>
 
 <script>
-    import VtTableCell from "v-tables-3/compiled/components/VtTableCell";
-    import VtChildRowToggler from "v-tables-3/compiled/components/VtChildRowToggler";
+    import VtTableCell from "@onebeyond/v-tables-3/compiled/components/VtTableCell";
+    import VtChildRowToggler from "@onebeyond/v-tables-3/compiled/components/VtChildRowToggler";
 
     export default {
         name: "MyTableRow",

@@ -8,7 +8,7 @@
 </template>
 
 <script>
-    import Pagination from 'v-tables-3/compiled/components/pagination/Pagination'
+    import Pagination from '@onebeyond/v-tables-3/compiled/components/pagination/Pagination'
 
     export default {
         name: "MyPagination",

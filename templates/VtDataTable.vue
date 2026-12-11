@@ -47,14 +47,14 @@
 </template>
 
 <script>
-    import VtColumnsDropdown from 'v-tables-3/compiled/components/VtColumnsDropdown'
-    import VtDropdownPagination from 'v-tables-3/compiled/components/VtDropdownPagination'
-    import VtGenericFilter from 'v-tables-3/compiled/components/VtGenericFilter'
-    import VtPerPageSelector from 'v-tables-3/compiled/components/VtPerPageSelector'
-    import VtPagination from 'v-tables-3/compiled/components/VtPagination'
-    import VtPaginationCount from 'v-tables-3/compiled/components/VtPaginationCount'
-    import VtTable from 'v-tables-3/compiled/components/VtTable'
-    import Observer from 'v-tables-3/compiled/components/Observer'
+    import VtColumnsDropdown from '@onebeyond/v-tables-3/compiled/components/VtColumnsDropdown'
+    import VtDropdownPagination from '@onebeyond/v-tables-3/compiled/components/VtDropdownPagination'
+    import VtGenericFilter from '@onebeyond/v-tables-3/compiled/components/VtGenericFilter'
+    import VtPerPageSelector from '@onebeyond/v-tables-3/compiled/components/VtPerPageSelector'
+    import VtPagination from '@onebeyond/v-tables-3/compiled/components/VtPagination'
+    import VtPaginationCount from '@onebeyond/v-tables-3/compiled/components/VtPaginationCount'
+    import VtTable from '@onebeyond/v-tables-3/compiled/components/VtTable'
+    import Observer from '@onebeyond/v-tables-3/compiled/components/Observer'
 
     // The slots you pass to the table (beforeFilter, afterTable...) arrive as functions: this
     // renders one, or nothing when the slot wasn't passed

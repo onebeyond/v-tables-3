@@ -9,10 +9,10 @@
 
 <script>
     import {h} from 'vue'
-    import VtNoResultsRow from 'v-tables-3/compiled/components/VtNoResultsRow'
-    import VtTableRow from 'v-tables-3/compiled/components/VtTableRow'
-    import VtChildRow from 'v-tables-3/compiled/components/VtChildRow'
-    import VtGroupRow from 'v-tables-3/compiled/components/VtGroupRow'
+    import VtNoResultsRow from '@onebeyond/v-tables-3/compiled/components/VtNoResultsRow'
+    import VtTableRow from '@onebeyond/v-tables-3/compiled/components/VtTableRow'
+    import VtChildRow from '@onebeyond/v-tables-3/compiled/components/VtChildRow'
+    import VtGroupRow from '@onebeyond/v-tables-3/compiled/components/VtGroupRow'
 
     // The slots you pass to the table (prependBody, appendBody) arrive as functions: this
     // renders one, or nothing when the slot wasn't passed
