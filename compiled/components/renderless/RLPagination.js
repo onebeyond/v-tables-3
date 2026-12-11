@@ -8,7 +8,7 @@ var _merge = _interopRequireDefault(require("merge"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 var _default = exports.default = {
   name: "RLPagination",
-  inject: ['opts', 'count', 'limit', 'vuex', 'name', 'id', 'theme', 'page', 'setPage', 'totalPages', 'componentsOverride'],
+  inject: ['opts', 'count', 'limit', 'id', 'theme', 'page', 'setPage', 'totalPages', 'componentsOverride'],
   render() {
     return this.$slots.default({
       opts: this.opts(),
@@ -18,8 +18,7 @@ var _default = exports.default = {
       page: this.page(),
       records: this.count(),
       perPage: parseInt(this.limit()),
-      name: this.vuex ? this.name : this.id,
-      vuex: this.vuex,
+      name: this.id,
       theme: this.theme,
       texts: this.opts().texts,
       totalPages: this.totalPages(),

@@ -4,7 +4,6 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = install;
-var _vuex = _interopRequireDefault(require("./state/vuex"));
 var _normal = _interopRequireDefault(require("./state/normal"));
 var _vue = require("vue");
 var _merge = _interopRequireDefault(require("merge"));
@@ -21,7 +20,6 @@ function install(app, globalOptions) {
   let theme = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "bootstrap3";
   let componentsOverride = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
   let themeOverride = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : {};
-  var useVuex = false;
   var client = _merge.default.recursive(true, (0, _table.default)(), {
     name: "r-l-client-table",
     render: require('./components/renderless/RLDataTable'),
@@ -50,11 +48,9 @@ function install(app, globalOptions) {
     created: function () {
       created(this);
       if (this.opts.toMomentFormat) this.transformDateStringsToMoment();
-      if (!this.vuex) {
-        this.initOrderBy();
-        this.query = this.initQuery();
-        this.customQueries = this.initCustomFilters();
-      }
+      this.initOrderBy();
+      this.query = this.initQuery();
+      this.customQueries = this.initCustomFilters();
     },
     mounted: function () {
       this._setFiltersDOM(this.query);
@@ -68,10 +64,8 @@ function install(app, globalOptions) {
           matchDir: true
         }];
       }
-      if (!this.vuex) {
-        this.registerClientFilters();
-        if (this.options.initialPage) this.setPage(this.options.initialPage);
-      }
+      this.registerClientFilters();
+      if (this.options.initialPage) this.setPage(this.options.initialPage);
       if (this.groupBy && !this.orderBy) {
         this.orderBy.column = this.groupBy[0];
       }
@@ -108,7 +102,7 @@ function install(app, globalOptions) {
         componentsOverride: (0, _vue.markRaw)(componentsOverride),
         currentlySorting: {},
         time: Date.now()
-      }, (0, _data.default)(useVuex, "client", this.options.initialPage));
+      }, (0, _data.default)("client", this.options.initialPage));
     },
     computed: {
       q: require("./computed/q"),
@@ -172,11 +166,7 @@ function install(app, globalOptions) {
         var state = JSON.parse(this.storage.getItem(this.stateKey));
         if (this.opts.filterable) this.setFilter(state.query);
         this.setOrder(state.orderBy.column, state.orderBy.ascending);
-        if (this.vuex) {
-          this.commit("SET_LIMIT", state.perPage);
-        } else {
-          this.limit = state.perPage;
-        }
+        this.limit = state.perPage;
         this.setPage(state.page);
         this.activeState = true;
         if (state.userControlsColumns) {
@@ -188,8 +178,7 @@ function install(app, globalOptions) {
       }
     }
   });
-  let state = useVuex ? (0, _vuex.default)() : (0, _normal.default)();
-  client = _merge.default.recursive(client, state);
+  client = _merge.default.recursive(client, (0, _normal.default)());
   const comp = (0, _VtClientTable.default)(client);
   app.component("v-client-table", comp);
   return comp;

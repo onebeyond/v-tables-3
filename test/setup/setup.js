@@ -80,10 +80,6 @@ global.select = async function(selector, option) {
 	return w.trigger('change');
 }
 
-global.withVuex = function() {
-	return typeof useVuex!='undefined';
-}
-
 global.getEventData = function(event) {
 
 	return wrapper.emitted()[event][0][0];

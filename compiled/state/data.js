@@ -6,10 +6,9 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = _default;
 var _merge = _interopRequireDefault(require("merge"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-function _default(useVuex, source) {
-  let page = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 1;
+function _default(source) {
+  let page = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 1;
   let data = {
-    vuex: true,
     activeState: false,
     userColumnsDisplay: [],
     userControlsColumns: false,
@@ -17,9 +16,7 @@ function _default(useVuex, source) {
     selectedRows: [],
     collapsedGroups: []
   };
-  if (useVuex) return data;
   data = (0, _merge.default)(data, {
-    vuex: false,
     count: 0,
     customQueries: {},
     query: null,

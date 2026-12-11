@@ -35,7 +35,6 @@ module.exports = function () {
     hasChildRow: () => this.hasChildRow,
     getChildRowTemplate: this._getChildRowTemplate,
     openChildRows: () => this.openChildRows,
-    vuex: this.vuex,
     name: this.name,
     setPage: this.setPage,
     totalPages: () => this.totalPages,

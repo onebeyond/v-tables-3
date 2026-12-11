@@ -15,11 +15,7 @@ describe(suite + ': Custom Filters', ()=>{
             ]
         });
 
-        if (withVuex()) {
-            vm().$store.commit('client/SET_CUSTOM_FILTER', {filter:'alpha', value:'a'});
-        } else {
-            VueEvent.emit('vue-tables.client.filter::alpha', 'a');
-        }
+        VueEvent.emit('vue-tables.client.filter::alpha', 'a');
 
         sinon.assert.callCount(spy, 0);
 

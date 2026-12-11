@@ -8,7 +8,7 @@ module.exports = function () {
   }
   var el;
   var that = this;
-  var query = this.vuex ? JSON.parse(JSON.stringify(this.query)) : this.query;
+  var query = this.query;
   var columnOptions;
   var dpOptions;
   var search = function (query, e) {
@@ -46,7 +46,7 @@ module.exports = function () {
         start: picker.startDate.format('YYYY-MM-DD HH:mm:ss'),
         end: picker.endDate.format('YYYY-MM-DD HH:mm:ss')
       };
-      if (!that.vuex) that.query = query;
+      that.query = query;
       that._setDatepickerText(column, picker.startDate, picker.endDate);
       that.updateState('query', query);
       search(query, {
@@ -58,7 +58,7 @@ module.exports = function () {
     });
     el.on('cancel.daterangepicker', function (ev, picker) {
       query[column] = '';
-      if (!that.vuex) that.query = query;
+      that.query = query;
       picker.setStartDate(moment());
       picker.setEndDate(moment());
       that.updateState('query', query);

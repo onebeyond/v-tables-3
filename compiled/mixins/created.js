@@ -1,13 +1,8 @@
 "use strict";
 
 var is_empty = require('../helpers/is-empty');
-let registerVuexModule = require('../state/register-module');
 module.exports = function (self) {
-  if (self.vuex) {
-    registerVuexModule(self);
-  } else {
-    self.limit = self.opts.perPage;
-  }
+  self.limit = self.opts.perPage;
   self.columnsDisplay = false;
   if (is_empty(self.opts.columnsDisplay) || typeof window === 'undefined') return;
   self.columnsDisplay = getColumnsDisplay(self.opts.columnsDisplay);

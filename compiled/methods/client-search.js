@@ -14,7 +14,7 @@ module.exports = function (data, e) {
     } else {
       query = value;
     }
-    this.vuex ? this.commit('SET_FILTER', query) : this.query = query;
+    this.query = query;
     this.updateState('query', query);
     if (name) {
       this.dispatch('filter', {

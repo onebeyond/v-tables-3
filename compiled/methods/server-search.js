@@ -1,13 +1,12 @@
 "use strict";
 
 module.exports = function (e, dateEvent) {
-  // we need to handle the store this.query to make sure we're not mutating outside of it
-  let query = this.vuex ? JSON.parse(JSON.stringify(this.query)) : this.query;
+  let query = this.query;
 
   // in case we pass an object manually (mostly used for init-date-filters should refactor
   if (Object.prototype.toString.call(e).slice(8, -1) == 'Object') {
-    query = this.vuex ? JSON.parse(JSON.stringify(e)) : e;
-    if (!this.vuex) this.query = query;
+    query = e;
+    this.query = query;
     var name = dateEvent.target.name;
     var value = dateEvent.target.value;
     if (name) {
@@ -28,7 +27,7 @@ module.exports = function (e, dateEvent) {
     } else {
       query = value;
     }
-    if (!this.vuex) this.query = query;
+    this.query = query;
     if (name) {
       this.dispatch('filter', {
         name,
@@ -43,11 +42,7 @@ module.exports = function (e, dateEvent) {
   return search(this, query);
 };
 function search(that, query) {
-  if (that.vuex) {
-    that.commit('SET_FILTER', query);
-  } else {
-    that.page = 1;
-    that.updateState('page', 1);
-    that.getData();
-  }
+  that.page = 1;
+  that.updateState('page', 1);
+  that.getData();
 }

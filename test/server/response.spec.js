@@ -17,8 +17,6 @@ describe(suite + ': Response', () => {
         run(()=> {
             var data = getEventData('loaded');
 
-            if (!data) return; // vuex commits not yet implemented
-
             var response = vm().$refs.table.opts.responseAdapter.call(vm(), data);
 
             expect(response.data.data.length).toEqual(10);
@@ -43,8 +41,6 @@ describe(suite + ': Response', () => {
 
         run(()=> {
             var resp = getEventData('loaded');
-
-            if (!resp) return; // vuex commits not yet implemented
 
             var data = vm().$refs.table.opts.responseAdapter.call(vm(), resp);
             expect(data.data.length).toEqual(10);

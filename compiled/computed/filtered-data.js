@@ -13,11 +13,7 @@ module.exports = function () {
   } else if (this.groupBy) {
     data = this.opts.sortingAlgorithm.call(this, data, this.groupBy[0]);
   }
-  if (this.vuex) {
-    if (this.count != data.length) this.commit('SET_COUNT', data.length);
-  } else {
-    this.count = data.length;
-  }
+  this.count = data.length;
   this.allFilteredData = JSON.parse(JSON.stringify(data));
   var offset = this.opts.pagination.virtual ? 0 : (this.page - 1) * this.limit;
   var limit = this.opts.pagination.virtual ? this.limit * this.page : this.limit;

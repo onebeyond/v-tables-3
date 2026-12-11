@@ -7,7 +7,6 @@ exports.default = install;
 var _vue = require("vue");
 var _merge = _interopRequireDefault(require("merge"));
 var _data = _interopRequireDefault(require("./state/data"));
-var _vuex = _interopRequireDefault(require("./state/vuex"));
 var _normal = _interopRequireDefault(require("./state/normal"));
 var _table = _interopRequireDefault(require("./table"));
 var _resizeableColumns = _interopRequireDefault(require("./helpers/resizeable-columns"));
@@ -21,8 +20,6 @@ function install(app, globalOptions) {
   let theme = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : "bootstrap3";
   let componentsOverride = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
   let themeOverride = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : {};
-  var useVuex = false;
-  let state = useVuex ? (0, _vuex.default)("server") : (0, _normal.default)();
   var server = _merge.default.recursive(true, (0, _table.default)(), {
     name: "r-l-server-table",
     render: require('./components/renderless/RLDataTable'),
@@ -52,11 +49,9 @@ function install(app, globalOptions) {
         throw 'vue-tables-3: you must provide either a "url" prop or a custom request function. Aborting';
       }
       created(this);
-      if (!this.vuex) {
-        this.query = this.initQuery();
-        this.initOrderBy();
-        this.customQueries = this.initCustomFilters();
-      }
+      this.query = this.initQuery();
+      this.initOrderBy();
+      this.customQueries = this.initCustomFilters();
       if (this.opts.sendInitialRequest) {
         this.loadState();
         this.getData(true).then(function (response) {
@@ -81,7 +76,6 @@ function install(app, globalOptions) {
 
       // this._setColumnsDropdownCloseListener();
 
-      if (this.vuex) return;
       this.registerServerFilters();
       if (this.options.initialPage) this.setPage(this.options.initialPage, true);
     },
@@ -95,7 +89,7 @@ function install(app, globalOptions) {
         // the override components are plain objects: Vue warns if they're made reactive
         componentsOverride: (0, _vue.markRaw)(componentsOverride),
         theme: _merge.default.recursive(Theme, themeOverride)
-      }, (0, _data.default)(useVuex, "server", this.options.initialPage));
+      }, (0, _data.default)("server", this.options.initialPage));
     },
     methods: {
       refresh: require("./methods/refresh"),
@@ -113,21 +107,11 @@ function install(app, globalOptions) {
           return;
         }
         var state = JSON.parse(this.storage.getItem(this.stateKey));
-        if (this.vuex) {
-          this.commit("SET_STATE", {
-            query: state.query,
-            customQueries: state.customQueries,
-            page: state.page,
-            limit: state.perPage,
-            orderBy: state.orderBy
-          });
-        } else {
-          this.page = state.page;
-          this.query = state.query;
-          this.customQueries = state.customQueries;
-          this.limit = state.perPage;
-          this.orderBy = state.orderBy;
-        }
+        this.page = state.page;
+        this.query = state.query;
+        this.customQueries = state.customQueries;
+        this.limit = state.perPage;
+        this.orderBy = state.orderBy;
         if (!this.opts.pagination.dropdown && this.$refs.pagination) {
           setTimeout(() => {
             this.$refs.pagination.Page = state.page;
@@ -153,7 +137,7 @@ function install(app, globalOptions) {
         return this.opts.serverMultiSorting;
       }
     }
-  }, state);
+  }, (0, _normal.default)());
   const comp = (0, _VtServerTable.default)(server);
   app.component("v-server-table", comp);
   return _VtServerTable.default;
