@@ -15,7 +15,6 @@
   },
   "files": [
     "compiled",
-    "dist",
     "templates"
   ],
   "dependencies": {
@@ -28,9 +27,6 @@
   },
   "scripts": {
     "compile": "babel lib -d compiled",
-    "build-npm": "cross-env NODE_ENV=production webpack --config webpack.config.npm.js",
-    "build-cdn": "cross-env NODE_ENV=production webpack --config webpack.config.cdn.js",
-    "build-cdn-dev": "cross-env NODE_ENV=dev webpack --config webpack.config.cdn.js",
     "test": "npm run test-client && npm run test-server",
     "test-client": "cross-env NODE_ENV=test mocha --require @babel/register --require test/setup/setup.js --file test/setup/client-setup.js test/*.spec.js test/client/*.spec.js",
     "test-server": "cross-env NODE_ENV=test mocha --require @babel/register --require test/setup/setup.js --file test/setup/server-setup.js test/*.spec.js test/server/*.spec.js",
@@ -51,7 +47,6 @@
     "@vue/babel-plugin-jsx": "^1.0.0-rc.3",
     "@vue/test-utils": "^2.6.0",
     "axios": "^1.22.0",
-    "babel-loader": "^8.0.6",
     "cross-env": "^6.0.3",
     "daterangepicker": "0.0.3",
     "expect": "^30.5.2",
@@ -64,10 +59,7 @@
     "prettier": "1.14.0",
     "sinon": "^22.1.0",
     "vue-resource": "^1.5.1",
-    "vuex": "^3.0.1",
-    "webpack": "^4.41.2",
-    "webpack-cli": "^3.3.9",
-    "webpack-node-externals": "^1.7.2"
+    "vuex": "^3.0.1"
   },
   "eslintConfig": {},
   "devEngines": {

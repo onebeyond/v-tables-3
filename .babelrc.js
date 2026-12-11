@@ -9,8 +9,7 @@ module.exports = {
     ],
     plugins: [
         "@babel/plugin-syntax-jsx",
-        // required (rather than referenced by name) so that the CommonJS build is used:
-        // by name babel resolves the ESM build, which webpack 4's babel-loader can't import
+        // required (rather than referenced by name) so that the plugin's CommonJS build is always used
         require("@vue/babel-plugin-jsx")
     ],
     env: {
