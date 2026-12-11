@@ -29,7 +29,7 @@ var _default = exports.default = {
       column: this.column
     }, {
       default: props => {
-        return props.overide ? (0, _vue.h)(props.override, {
+        return props.override ? (0, _vue.h)(props.override, {
           props: (0, _omit.default)(props)
         }) : (0, _vue.createVNode)("div", {
           "class": "VueTables__date-filter",

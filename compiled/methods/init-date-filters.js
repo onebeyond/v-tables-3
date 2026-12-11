@@ -29,6 +29,9 @@ module.exports = function () {
     } else {
       range = {};
     }
+
+    // a hidden column's filter isn't in the DOM: it gets its picker when the column is shown again
+    if (!that.refs.filters[column] || !that.refs.filters[column].isConnected) return;
     el = $(that.refs.filters[column]);
     columnOptions = typeof that.opts.datepickerPerColumnOptions[column] !== 'undefined' ? that.opts.datepickerPerColumnOptions[column] : {};
     columnOptions = merge.recursive(columnOptions, {
