@@ -1,5 +1,5 @@
 import RLPagination from "./renderless/RLPagination";
-import Pagination from "v-pagination-3";
+import Pagination from "./pagination/Pagination";
 import {h} from 'vue'
 import omit from "../helpers/omit"
 
