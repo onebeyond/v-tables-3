@@ -4,8 +4,8 @@ describe(suite + ': Child row', () => {
 
 	var firstRowToggler = 'table tbody tr td:first-child span';
 
-	beforeEach(()=>{
-		setOptions({
+	beforeEach(async ()=>{
+		await setOptions({
 			childRow
 		});
 
@@ -54,13 +54,11 @@ describe(suite + ': Child row', () => {
 
 	});
 
-	it('displays the correct toggler icon', (done) => {
-		run(function() {
-			count('.VueTables__child-row-toggler--closed', 10);
-			click(firstRowToggler);
-			count('.VueTables__child-row-toggler--closed', 9);
-			exists('table tbody tr:first-child .VueTables__child-row-toggler--open');
-		},done);
+	it('displays the correct toggler icon', async () => {
+		count('.VueTables__child-row-toggler--closed', 10);
+		await click(firstRowToggler);
+		count('.VueTables__child-row-toggler--closed', 9);
+		exists('table tbody tr:first-child .VueTables__child-row-toggler--open');
 	});
 
 	it('can programmaticaly open a child row', (done)=>{
@@ -72,17 +70,16 @@ describe(suite + ': Child row', () => {
 		},done);
 	});
 
-	it('can programmaticaly close a child row', (done)=>{
+	it('can programmaticaly close a child row', async ()=>{
 
-		click(firstRowToggler);
+		await click(firstRowToggler);
 
 		count('.VueTables__child-row',1);
 
 		vm().toggleChildRow(245);
+		await nextTick();
 
-		run(function() {
-			count('.VueTables__child-row',0);
-		},done);
+		count('.VueTables__child-row',0);
 	});
 
 	it('can use a user-defined key as a unique id', (done)=>{

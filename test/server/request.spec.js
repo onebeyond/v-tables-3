@@ -27,9 +27,7 @@ describe(suite + ': Request', () => {
 				query:'filter',
 				limit:'perPage'
 			}
-		});
-
-		vm().$refs.table.getData(true).then(()=>{
+		}).then(() => vm().$refs.table.getData(true)).then(()=>{
 
 			done();
 
@@ -63,10 +61,7 @@ describe(suite + ': Request', () => {
 
 				});
 			}
-		});
-
-
-		vm().$refs.table.getData(true).then((res)=>{
+		}).then(() => vm().$refs.table.getData(true)).then((res)=>{
 			expect(res).toEqual(response);
 		});
 
@@ -79,9 +74,7 @@ describe(suite + ': Request', () => {
 			requestAdapter(data) {
 				return {data};
 			}
-		});
-
-		vm().$refs.table.getData(true).then(()=>{
+		}).then(() => vm().$refs.table.getData(true)).then(()=>{
 
 			done();
 
@@ -100,7 +93,8 @@ describe(suite + ': Request', () => {
 
 		expect(request.config.url).toEqual('get-data');
 
-		vm().url = '/new-url';
+		// props are read-only in Vue 3
+		wrapper.setProps({url: '/new-url'});
 
 		setTimeout(()=>{
 			var request = moxios.requests.mostRecent();

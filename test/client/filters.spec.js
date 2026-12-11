@@ -140,7 +140,7 @@ describe(suite + ': Filters', () => {
         });
 
         it(trigger + ': can filter by a custom algorithm per column (generic filter)', (done) => {
-            wrapper.destroy();
+            wrapper.unmount();
             createWrapper({
                 debounce:0,
                 filterAlgorithm: {
@@ -262,7 +262,7 @@ describe(suite + ': Filters', () => {
 });
 
 function createTable(options = {}) {
-    global.wrapper.destroy();
+    global.wrapper.unmount();
     global.wrapper = null;
     createWrapper({debounce: 0, ...options}, ['name', 'meta'], {}, [
         {

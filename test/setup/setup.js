@@ -1,6 +1,9 @@
 global.moment = require('moment');
 // setup JSDOM
 require('jsdom-global')()
+// vue captures `document` when it is first loaded, so it has to be required after JSDOM is set up
+const { nextTick } = require('vue');
+global.nextTick = nextTick;
 // window.localStorage = require('mock-local-storage');
 // make expect available globally
 global.expect = require('expect')
@@ -36,12 +39,12 @@ global.seeInHeadings = function(text, cellIndex) {
 
 global.exists = function(selector, scope = null) {
 	var w = scope?wrapper.find(scope):wrapper;
-	expect(w.contains(selector)).toBe(true);
+	expect(w.find(selector).exists()).toBe(true);
 }
 
 global.not_exists = function(selector, scope = null) {
 	var w = scope?wrapper.find(scope):wrapper;
-	expect(w.contains(selector)).toBe(false);
+	expect(w.find(selector).exists()).toBe(false);
 }
 
 global.count = function(selector, count) {
@@ -50,23 +53,31 @@ global.count = function(selector, count) {
 }
 
 global.setOptions = function(options) {
-	wrapper.setProps({options});
+	return wrapper.setProps({options});
 }
 
-global.click = function(selector) {
-	wrapper.find(selector).trigger('click');
+// Vue 3 renders asynchronously (the old synchronous test mode is gone), so a
+// `setOptions()` that has not been awaited is only applied on the next tick.
+// The interaction helpers below first wait for any pending render, so a spec can
+// still do `setOptions(...); click(...); run(...)`. They return a promise, so
+// specs that assert straight after an interaction must `await` it.
+global.click = async function(selector) {
+	await nextTick();
+	return wrapper.find(selector).trigger('click');
 }
 
-global.type = function(selector, text) {
+global.type = async function(selector, text) {
+	await nextTick();
 	var w = wrapper.find(selector);
 	w.element.value = text;
-	w.trigger('keyup');
+	return w.trigger('keyup');
 }
 
-global.select = function(selector, option) {
+global.select = async function(selector, option) {
+	await nextTick();
 	var w = wrapper.find(selector);
 	w.element.value = option;
-	w.trigger('change');
+	return w.trigger('change');
 }
 
 global.withVuex = function() {
@@ -90,7 +101,7 @@ global.eventEmitted = function(event, payload) {
 
 global.enterQuery = function(key, selector, query, method, fieldType='input') {
 	if (method==='UI') {
-		fieldType==='input'?type(selector,query):select(selector, query);
+		return fieldType==='input'?type(selector,query):select(selector, query);
 	} else {
 		var value = key?{[key]:query}:query;
 		vm().setFilter(value);
@@ -98,7 +109,7 @@ global.enterQuery = function(key, selector, query, method, fieldType='input') {
 }
 
 global.gotoPage = function(page) {
-	click('.VuePagination ul li:nth-child('  + (page+2) + ') a');
+	return click('.VuePagination ul li:nth-child('  + (page+2) + ') button');
 }
 
 

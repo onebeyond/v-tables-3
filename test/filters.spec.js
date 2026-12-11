@@ -94,10 +94,10 @@ describe(suite + ": Filters (Common)", function() {
   //
   // });
 
-  it("can hide the generic filter (regression test for #377)", () => {
+  it("can hide the generic filter (regression test for #377)", async () => {
     exists(".VueTables__search-field");
 
-    setOptions({
+    await setOptions({
       filterable: false
     });
 

@@ -1,6 +1,6 @@
 describe(suite + ': Styling', () => {
-    it('can set a td class based on a pre-defined condition (#700)', () => {
-        setOptions({
+    it('can set a td class based on a pre-defined condition (#700)', async () => {
+        await setOptions({
             cellClasses: {
                 name: [
                     {

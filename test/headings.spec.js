@@ -1,6 +1,6 @@
 describe(suite + ': Headings', () => {
-    it('can set custom headings for the columns', () => {
-        setOptions({
+    it('can set custom headings for the columns', async () => {
+        await setOptions({
             headings:{
                 name:'Country Name',
                 code:'Country Code'
@@ -13,8 +13,8 @@ describe(suite + ': Headings', () => {
 
     });
 
-    it('can use html in headings - render function (JSX)', ()=>{
-        setOptions({
+    it('can use html in headings - render function (JSX)', async ()=>{
+        await setOptions({
             headings:{
                 name(h) {
                     return <h2>Country</h2>

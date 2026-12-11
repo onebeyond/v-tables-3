@@ -2,32 +2,32 @@ describe(suite + ': Columns Display', () => {
 
     var dropdown = '.VueTables__columns-dropdown';
 
-    beforeEach(()=>{
-        setOptions({
+    beforeEach(async ()=>{
+        await setOptions({
             columnsDropdown: true
         });
     });
 
-    it('can optionally add a columns display dropdown', () => {
+    it('can optionally add a columns display dropdown', async () => {
 
-        setOptions({
+        await setOptions({
             columnsDropdown: false
         });
 
         not_exists(dropdown);
 
-        setOptions({
+        await setOptions({
             columnsDropdown: true
         });
 
         exists(dropdown);
     });
 
-    it('Toggles the dropdown', ()=>{
+    it('Toggles the dropdown', async ()=>{
 
         expect(vm().$refs.table.displayColumnsDropdown).toBe(false);
 
-        click('.dropdown-toggle');
+        await click('.dropdown-toggle');
 
         expect(vm().$refs.table.displayColumnsDropdown).toBe(true);
 
@@ -43,13 +43,13 @@ describe(suite + ': Columns Display', () => {
 
     });
 
-    it('can toggle columns', ()=>{
+    it('can toggle columns', async ()=>{
         var els = getCheckboxes();
 
         see('Code','table thead tr:first-child th:first-child');
         count('table thead tr:first-child th',3);
 
-        toggleColumn(1);
+        await toggleColumn(1);
 
         var first = els.shift();
 
@@ -63,7 +63,7 @@ describe(suite + ': Columns Display', () => {
         see('Name','table thead tr:first-child th:first-child');
         count('table thead tr:first-child th',2);
 
-        toggleColumn(1);
+        await toggleColumn(1);
 
         see('Code','table thead tr:first-child th:first-child');
         count('table thead tr:first-child th',3);
@@ -89,9 +89,9 @@ describe(suite + ': Columns Display', () => {
 
     })
 
-    it('disables the checked checkbox when only one column remains', () => {
-        toggleColumn(1);
-        toggleColumn(2);
+    it('disables the checked checkbox when only one column remains', async () => {
+        await toggleColumn(1);
+        await toggleColumn(2);
 
         var els = getCheckboxes();
 
@@ -99,7 +99,7 @@ describe(suite + ': Columns Display', () => {
 
         els[2].element.disabled = false;
 
-        toggleColumn(3);
+        await toggleColumn(3);
 
         count('table thead tr:first-child th',1);
 
@@ -131,9 +131,9 @@ describe(suite + ': Columns Display', () => {
 });
 
 function getCheckboxes() {
-    return wrapper.find('ul.dropdown-menu').findAll('input').wrappers;
+    return wrapper.find('ul.dropdown-menu').findAll('input');
 }
 
 function toggleColumn(num) {
-    click(`ul.dropdown-menu li:nth-child(${num}) a`);
+    return click(`ul.dropdown-menu li:nth-child(${num}) a`);
 }

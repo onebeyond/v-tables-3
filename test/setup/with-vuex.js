@@ -1,1 +1,0 @@
-global.useVuex = true;

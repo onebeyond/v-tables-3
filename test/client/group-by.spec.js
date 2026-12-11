@@ -21,9 +21,9 @@ describe(suite + ': Row grouping', () => {
 
     });
 
-    it('can make groups collapsible', ()=>{
+    it('can make groups collapsible', async ()=>{
         createWrapper({groupBy:'continent',toggleGroups:true});
-        click('tbody tr:first-child .btn');
+        await click('tbody tr:first-child .btn');
         see('Africa','tbody tr:first-child');
         exists('tbody tr:first-child span.glyphicon');
         not_exists('tbody tr:nth-child(2) td:nth-child(2)');

@@ -8,8 +8,8 @@ describe(suite + ": Sorting (common)", ()=>{
 
 	});
 
-	it('allows for specifying sortable columns', ()=>{
-		setOptions({
+	it('allows for specifying sortable columns', async ()=>{
+		await setOptions({
 			sortable:['name','code']
 		});
 
