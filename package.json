@@ -80,11 +80,11 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "^24.15.0",
+      "version": ">=26.0.0",
       "onFail": "error"
     }
   },
   "volta": {
-    "node": "24.24.0"
+    "node": "26.15.0"
   }
 }
