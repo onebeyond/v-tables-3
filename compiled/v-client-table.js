@@ -82,10 +82,18 @@ function install(app, globalOptions) {
 
       // listen for data being removed
       // and nav to last page if current page is greater than total pages
-      this.$watch('data', function () {
+      // (watch the length, not `data` itself: a Vue 3 watcher on an array only fires when the
+      // array is replaced, not when rows are removed in place, and a deep watch would walk every row).
+      // `count` (and so `totalPages`) is only refreshed when `filteredData` is evaluated during
+      // render, so run after the render to see the new total
+      this.$watch(function () {
+        return _this.data.length;
+      }, function () {
         if (_this.page > _this.totalPages) {
           _this.setPage(_this.totalPages);
         }
+      }, {
+        flush: 'post'
       });
     },
     model: {
