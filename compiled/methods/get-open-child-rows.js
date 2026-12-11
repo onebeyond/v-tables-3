@@ -1,7 +1,7 @@
 "use strict";
 
+var childRowRegistry = require('../helpers/child-row-registry');
 module.exports = function () {
-  var _this = this;
   var rows = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
   if (!this.opts.childRow || typeof this.opts.childRow === 'function') {
     throw new Error('vue-tables-3: Child row undefined or not a component');
@@ -10,9 +10,14 @@ module.exports = function () {
     return rows.includes(row);
   }) : this.openChildRows;
   if (!Rows.length) return [];
-  return this.$parent.$refs.vt_table.$refs.vt_table_body.$children[0].$children.filter(function (child) {
-    return child.$options.name === 'VtChildRow' && Rows.includes(child.$children[0].$children[0].data[_this.opts.uniqueKey]);
-  }).map(function (child) {
-    return child.$children[0].$children[0];
+  var registry = childRowRegistry(this);
+
+  // return the components in the order they appear in the table
+  return Rows.filter(function (id) {
+    return registry[id];
+  }).map(function (id) {
+    return registry[id];
+  }).sort(function (a, b) {
+    return a.$el.compareDocumentPosition(b.$el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
   });
 };
