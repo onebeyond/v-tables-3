@@ -6,7 +6,7 @@ const { nextTick } = require('vue');
 global.nextTick = nextTick;
 // window.localStorage = require('mock-local-storage');
 // make expect available globally
-global.expect = require('expect')
+global.expect = require('expect').expect
 
 global.vm = function() {
 	return wrapper.vm;
