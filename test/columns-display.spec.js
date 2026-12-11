@@ -70,23 +70,21 @@ describe(suite + ': Columns Display', () => {
 
     });
 
-    it('When a column is hidden it does NOT pass the filter value to the next column (Regression test for #529)', (done)=>{
+    it('When a column is hidden it does NOT pass the filter value to the next column (Regression test for #529)', async ()=>{
         createWrapper({
             filterByColumn:true,
             debounce:0,
             columnsDropdown:true
         });
 
-        enterQuery('code','[name=vf__code]', 'ZW','UI');
+        await enterQuery('code','[name=vf__code]', 'ZW','UI');
         see('Code','table thead tr:first-child th:first-child');
         expect(wrapper.find('table thead tr:nth-child(2) th:first-child input').element.value).toEqual('ZW');
-        toggleColumn(1);
-        vm().$nextTick(()=>{
-            expect(wrapper.find('table thead tr:nth-child(2) th:first-child input').element.name).toEqual('vf__name');
-            expect(wrapper.find('table thead tr:nth-child(2) th:first-child input').element.value).not.toEqual('ZW');
-            done();
-        });
-
+        await toggleColumn(1);
+        // the filter values are refreshed in the tick after the columns change
+        await nextTick();
+        expect(wrapper.find('table thead tr:nth-child(2) th:first-child input').element.name).toEqual('vf__name');
+        expect(wrapper.find('table thead tr:nth-child(2) th:first-child input').element.value).not.toEqual('ZW');
     })
 
     it('disables the checked checkbox when only one column remains', async () => {

@@ -39,7 +39,11 @@ var _default2 = exports["default"] = {
           if (typeof props.slots["filter__".concat(column)] !== 'undefined') {
             filter = filter ? (0, _vue.createVNode)("div", null, [filter, props.slots["filter__".concat(column)]()]) : props.slots["filter__".concat(column)]();
           }
+
+          // keyed by column so that hiding/showing a column doesn't make Vue reuse another
+          // column's filter (and its DOM value) for the one that moved into its position
           filters.push((0, _vue.createVNode)("th", {
+            "key": column,
             "class": props.columnClass(column)
           }, [!!filter ? (0, _vue.createVNode)("div", {
             "class": ["VueTables__column-filter", 'VueTables__' + column + '-filter-wrapper']

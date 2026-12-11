@@ -36,7 +36,9 @@ export default {
                             <div>{filter}{props.slots[`filter__${column}`]()}</div> : props.slots[`filter__${column}`]();
                     }
 
-                    filters.push(<th class={props.columnClass(column)}>
+                    // keyed by column so that hiding/showing a column doesn't make Vue reuse another
+                    // column's filter (and its DOM value) for the one that moved into its position
+                    filters.push(<th key={column} class={props.columnClass(column)}>
                         {!!filter ? <div class="VueTables__column-filter"
                                          class={'VueTables__' + column + '-filter-wrapper'}>
                             {filter}
