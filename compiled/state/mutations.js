@@ -4,16 +4,14 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports["default"] = _default;
-
 var _merge = _interopRequireDefault(require("merge"));
-
-function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
-
-function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default": e }; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
 function _default(self) {
   var _ref, _merge$recursive;
-
   var extra = self.source == 'server' ? (_ref = {}, _defineProperty(_ref, "".concat(self.name, "/SET_DATA"), function SET_DATA(state, response) {
     var data = self.opts.responseAdapter.call(self, response);
     state.data = self.opts.pagination.virtual && state.page !== 1 ? state.data.concat(data.data) : data.data;
@@ -32,27 +30,25 @@ function _default(self) {
     state.page = 1;
     self.updateState('page', 1);
     state.query = filter;
-
     if (self.source == 'server') {
       self.getData();
     }
   }), _defineProperty(_merge$recursive, "".concat(self.name, "/PAGINATION"), function PAGINATION(state, page) {}), _defineProperty(_merge$recursive, "".concat(self.name, "/SET_CUSTOM_FILTER"), function SET_CUSTOM_FILTER(state, _ref3) {
     var filter = _ref3.filter,
-        value = _ref3.value;
+      value = _ref3.value;
     state.customQueries[filter] = value;
     state.page = 1;
     self.updateState('page', 1);
     self.updateState('customQueries', state.customQueries);
-
     if (self.source == 'server') {
       self.getData();
     }
   }), _defineProperty(_merge$recursive, "".concat(self.name, "/SET_STATE"), function SET_STATE(state, _ref4) {
     var page = _ref4.page,
-        query = _ref4.query,
-        customQueries = _ref4.customQueries,
-        limit = _ref4.limit,
-        orderBy = _ref4.orderBy;
+      query = _ref4.query,
+      customQueries = _ref4.customQueries,
+      limit = _ref4.limit,
+      orderBy = _ref4.orderBy;
     state.customQueries = customQueries;
     state.query = query;
     state.page = page;
@@ -66,7 +62,7 @@ function _default(self) {
     if (self.source == 'server') self.getData();
   }), _defineProperty(_merge$recursive, "".concat(self.name, "/SORT"), function SORT(state, _ref5) {
     var column = _ref5.column,
-        ascending = _ref5.ascending;
+      ascending = _ref5.ascending;
     state.ascending = ascending;
     state.sortBy = column;
     if (self.source == 'server') self.getData();
