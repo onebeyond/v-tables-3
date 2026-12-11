@@ -2,9 +2,9 @@
     <table v-bind="props.tableAttrs">
         <caption v-if="props.caption">{{props.caption}}</caption>
         <vt-table-head/>
-        <vnodes :vnodes="props.slots.beforeBody"/>
-        <vt-table-body ref="vt_table_body"/>
-        <vnodes :vnodes="props.slots.afterBody"/>
+        <slot-content :render="props.slots.beforeBody"/>
+        <vt-table-body/>
+        <slot-content :render="props.slots.afterBody"/>
     </table>
 
 </template>
@@ -12,7 +12,10 @@
 <script>
     import VtTableHead from 'v-tables-3/compiled/components/VtTableHead'
     import VtTableBody from 'v-tables-3/compiled/components/VtTableBody'
-    import {h} from "vue"
+
+    // The slots you pass to the table (beforeBody, afterBody) arrive as functions: this
+    // renders one, or nothing when the slot wasn't passed
+    const SlotContent = ({render}) => typeof render === 'function' ? render() : render
 
     export default {
         name: "MyTable",
@@ -20,10 +23,7 @@
         components: {
             VtTableHead,
             VtTableBody,
-            vnodes: {
-                functional: true,
-                render: (ctx) => h(ctx.$attrs.vnodes)
-            }
+            SlotContent
         }
     }
 </script>

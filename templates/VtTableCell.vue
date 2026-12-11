@@ -1,24 +1,18 @@
 <template>
     <td :tabindex="props.tabIndex" :class="props.classes">
-        <vnodes :vnodes="props.content"/>
+        <cell-content :content="props.content"/>
     </td>
 </template>
 
 <script>
-    import {h} from "vue"
+    // `props.content` is what the cell holds: text, or vnodes when a column template or slot renders it
+    const CellContent = ({content}) => content
 
     export default {
         name: "MyTableCell",
         props: ['props'],
         components: {
-            vnodes: {
-                functional: true,
-                render: (ctx) => typeof ctx.$attrs.vnodes === 'object' ? h(ctx.$attrs.vnodes) : [h(ctx.$attrs.vnodes)]
-            }
+            CellContent
         }
     }
 </script>
-
-<style scoped>
-
-</style>

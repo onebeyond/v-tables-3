@@ -1,8 +1,9 @@
 <template>
+    <!-- `props.search(...)` returns the (debounced) handler, so it is bound as the listener rather than called in the template -->
     <input
-            @keyup="e => props.search(props.debounce)(e)"
+            :onKeyup="props.search(props.debounce)"
             :class="props.theme.input"
-            :name="props.getColumnName(props.column)"
+            :name="props.name"
             type="text"
             :placeholder="props.display('filterBy', {column: props.getHeading(props.column)})"
             autocomplete="off"

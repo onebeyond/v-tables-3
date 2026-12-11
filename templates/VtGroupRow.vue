@@ -5,28 +5,26 @@
             <!-- Togglable group (toggleGroups: true)-->
             <button v-if="props.canToggleGroup"
                     :class="props.theme.button"
-                    @click="props.toggleGroup.call(this, props.groupValue, $event)">{{props.groupValue}}
-                <span :class="props.groupToggleIcon(props.groupValue)"></span>
+                    @click="props.toggleGroup(props.groupValue, $event)">{{props.groupValue}}
+                <span :class="`VueTables__group-toggler ${props.groupToggleIcon(props.groupValue)}`"></span>
             </button>
             <!--  Non-togglable group (toggleGroups: false) -->
             <span v-else>{{props.groupValue}}</span>
-            <!--  Meta data slot -->
-            <vnodes :vnodes="props.slot"/>
+            <!--  Meta data slot (`groupMeta` option + the `__group_meta` slot) -->
+            <meta-content :content="props.slot"/>
         </td>
     </tr>
 </template>
 
 <script>
-    import {h} from "vue"
+    // `props.slot` is the rendered `__group_meta` slot for this group, or an empty string
+    const MetaContent = ({content}) => content
 
     export default {
         name: "MyGroupRow",
         props: ['props'],
-        components:{
-             vnodes: {
-                functional: true,
-                render: (ctx) => h(ctx.$attrs.vnodes)
-            },
+        components: {
+            MetaContent
         }
     }
 </script>

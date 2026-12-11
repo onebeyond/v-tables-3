@@ -1,9 +1,13 @@
 <template>
     <tr class="VueTables__filters-row">
+        <th v-if="props.opts.selectable.mode" class="VueTables__select-row"></th>
         <th v-if="props.hasChildRow && props.opts.childRowTogglerFirst && props.opts.showChildRowToggler"></th>
-        <th v-for="column in props.columns" :class="props.columnClass(column)">
-            <component v-if="props.filterable(column)" :is="props.filterType(column)" :column="column"/>
-            <vnodes :vnodes="props.slots[`filter__${column}`]"/>
+        <th v-for="column in props.columns" :key="column" :class="props.columnClass(column)">
+            <div v-if="props.filterable(column) || props.slots[`filter__${column}`]"
+                 :class="`VueTables__column-filter VueTables__${column}-filter-wrapper`">
+                <component v-if="props.filterable(column)" :is="props.filterType(column)" :column="column"/>
+                <slot-content :render="props.slots[`filter__${column}`]"/>
+            </div>
         </th>
         <th v-if="props.hasChildRow && !props.opts.childRowTogglerFirst && props.opts.showChildRowToggler"></th>
     </tr>
@@ -13,7 +17,10 @@
     import VtDateFilter from 'v-tables-3/compiled/components/VtDateFilter'
     import VtListFilter from 'v-tables-3/compiled/components/VtListFilter'
     import VtTextFilter from 'v-tables-3/compiled/components/VtTextFilter'
-    import {h} from 'vue'
+
+    // The `filter__<column>` slots you pass to the table arrive as functions: this renders one,
+    // or nothing when the slot wasn't passed
+    const SlotContent = ({render}) => typeof render === 'function' ? render() : render
 
     export default {
         name: "MyFiltersRow",
@@ -22,10 +29,7 @@
             VtDateFilter,
             VtListFilter,
             VtTextFilter,
-            vnodes: {
-                functional: true,
-                render: (ctx) => h(ctx.$attrs.vnodes)
-            }
+            SlotContent
         }
     }
 </script>

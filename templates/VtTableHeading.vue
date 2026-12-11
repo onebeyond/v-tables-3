@@ -1,10 +1,9 @@
 <template>
-    <th slot-scope="props"
-        v-on="props.thEvents"
+    <th v-on="props.thEvents"
         v-bind="props.thAttrs"
     >
         <span class="VueTables__heading" :title="props.title">
-            <vnodes :vnodes="props.heading"/>
+            <heading-content :content="props.heading"/>
         </span>
         <vt-sort-control/>
     </th>
@@ -12,16 +11,15 @@
 
 <script>
     import VtSortControl from "v-tables-3/compiled/components/VtSortControl";
-    import {h} from "vue"
+
+    // `props.heading` is the heading's text, or vnodes when a heading function or slot renders it
+    const HeadingContent = ({content}) => content
 
     export default {
-        name: "VtTableHeading",
+        name: "MyTableHeading",
         components: {
             VtSortControl,
-            vnodes: {
-                functional: true,
-                render: (ctx) => typeof ctx.$attrs.vnodes === 'object' ? h(ctx.$attrs.vnodes) : [h(ctx.$attrs.vnodes)]
-            }
+            HeadingContent
         },
         props: ['props']
     }

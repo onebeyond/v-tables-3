@@ -1,22 +1,20 @@
 <template>
     <tr :class="`VueTables__child-row ${props.class}`">
         <td :colspan="props.colspan">
-            <vnodes :vnodes="props.childRow"/>
+            <child-content :content="props.childRow"/>
         </td>
     </tr>
 </template>
 
 <script>
-    import {h} from "vue"
+    // `props.childRow` is what your `childRow` option or `child_row` slot renders for this row
+    const ChildContent = ({content}) => content
 
     export default {
         name: "MyChildRow",
         props:['props'],
         components:{
-          vnodes: {
-              functional: true,
-              render: (ctx) => h(ctx.$attrs.vnodes)
-          }
+            ChildContent
         }
     }
 </script>

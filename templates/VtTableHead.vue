@@ -1,27 +1,28 @@
 <template>
-    <thead>
-    <vnodes :vnodes="props.slots.prependHead"/>
+    <thead :class="props.class">
+    <slot-content :render="props.slots.prependHead"/>
     <vt-headings-row/>
-    <vnodes :vnodes="props.slots.beforeFilters"/>
+    <slot-content :render="props.slots.beforeFilters"/>
     <vt-filters-row v-if="props.opts.filterByColumn && props.opts.filterable"/>
-    <vnodes :vnodes="props.slots.afterFilters"/>
+    <slot-content :render="props.slots.afterFilters"/>
     </thead>
 </template>
 
 <script>
     import VtHeadingsRow from "v-tables-3/compiled/components/VtHeadingsRow";
     import VtFiltersRow from "v-tables-3/compiled/components/VtFiltersRow";
-    import {h} from "vue"
+
+    // The slots you pass to the table (prependHead, beforeFilters, afterFilters) arrive as functions:
+    // this renders one, or nothing when the slot wasn't passed
+    const SlotContent = ({render}) => typeof render === 'function' ? render() : render
+
     export default {
         name: "MyTableHead",
         props:['props'],
         components:{
             VtHeadingsRow,
             VtFiltersRow,
-            vnodes: {
-                functional: true,
-                render: (ctx) => ctx.$attrs.vnodes
-            }
+            SlotContent
         }
     }
 </script>

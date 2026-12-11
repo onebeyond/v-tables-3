@@ -1,22 +1,22 @@
 <template>
 
-    <div :class="`VueTables VueTables--${props.source}`" slot-scope="props">
+    <div :class="`VueTables VueTables--${props.source}`">
 
         <div :class="props.theme.row">
             <div :class="props.theme.column">
                 <div v-if="!props.opts.filterByColumn && props.opts.filterable"
                      :class="`${props.theme.field} ${props.theme.inline} ${props.theme.left} VueTables__search`">
-                    <vnodes :vnodes="props.slots.beforeFilter"/>
-                    <vt-generic-filter ref="genericFilter"/>
-                    <vnodes :vnodes="props.slots.afterFilter"/>
+                    <slot-content :render="props.slots.beforeFilter"/>
+                    <vt-generic-filter/>
+                    <slot-content :render="props.slots.afterFilter"/>
                 </div>
-                <vnodes :vnodes="props.slots.afterFilterWrapper"/>
+                <slot-content :render="props.slots.afterFilterWrapper"/>
 
                 <div v-if="(props.perPageValues.length > 1 || props.opts.alwaysShowPerPageSelect) && !props.opts.pagination.virtual"
                      :class="`${props.theme.field} ${props.theme.inline} ${props.theme.right} VueTables__limit`">
-                    <vnodes :vnodes="props.slots.beforeLimit"/>
+                    <slot-content :render="props.slots.beforeLimit"/>
                     <vt-per-page-selector/>
-                    <vnodes :vnodes="props.slots.afterLimit"/>
+                    <slot-content :render="props.slots.afterLimit"/>
 
                 </div>
 
@@ -33,12 +33,12 @@
             </div>
         </div>
 
-        <vnodes :vnodes="props.slots.beforeTable"/>
-        <div class="table-responsive">
-            <vt-table ref="vt_table"/>
-            <observer v-if="props.opts.pagination.virtual && !props.loading" @intersect="props.setPage(props.page + 1)"/>
+        <slot-content :render="props.slots.beforeTable"/>
+        <div class="table-responsive VueTables__wrapper">
+            <vt-table/>
+            <observer v-if="props.opts.pagination.virtual" @intersect="props.setPage(props.page + 1)"/>
         </div>
-        <vnodes :vnodes="props.slots.afterTable"/>
+        <slot-content :render="props.slots.afterTable"/>
 
         <vt-pagination v-if="!props.opts.pagination.virtual && props.opts.pagination.show"/>
         <vt-pagination-count v-if="props.opts.pagination.virtual || props.opts.pagination.dropdown"/>
@@ -55,7 +55,10 @@
     import VtPaginationCount from 'v-tables-3/compiled/components/VtPaginationCount'
     import VtTable from 'v-tables-3/compiled/components/VtTable'
     import Observer from 'v-tables-3/compiled/components/Observer'
-    import {h} from "vue"
+
+    // The slots you pass to the table (beforeFilter, afterTable...) arrive as functions: this
+    // renders one, or nothing when the slot wasn't passed
+    const SlotContent = ({render}) => typeof render === 'function' ? render() : render
 
     export default {
         name: "MyDataTable",
@@ -69,10 +72,7 @@
             VtPagination,
             VtPaginationCount,
             Observer,
-            vnodes: {
-                functional: true,
-                render: (ctx) => h(ctx.$attrs.vnodes)
-            }
+            SlotContent
         }
     }
 </script>

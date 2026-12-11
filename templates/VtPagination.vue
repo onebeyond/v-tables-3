@@ -3,8 +3,8 @@
                 :options="props.optionsObj"
                 :records="props.records"
                 :per-page="props.perPage"
-                :value="props.page"
-                @input="page => props.setPage(page)"/>
+                :model-value="props.page"
+                @update:model-value="page => props.setPage(page)"/>
 </template>
 
 <script>

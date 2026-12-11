@@ -1,54 +1,66 @@
 <template>
     <tbody>
-    <vnodes :vnodes="props.slots.prependBody"/>
+    <slot-content :render="props.slots.prependBody"/>
     <vt-no-results-row v-if="props.data.length === 0"/>
-    <table-rows v-for="(row,index) in props.data"
-                :row="row"
-                :index="props.initialIndex + index + 1"
-                :renderChildRow="props.hasChildRow && props.openChildRows.includes(row[props.uniqueRowId])"
-                :key="index"
-    />
-    <vnodes :vnodes="props.slots.appendBody"/>
+    <rows :table="props"/>
+    <slot-content :render="props.slots.appendBody"/>
     </tbody>
 </template>
 
 <script>
+    import {h} from 'vue'
     import VtNoResultsRow from 'v-tables-3/compiled/components/VtNoResultsRow'
     import VtTableRow from 'v-tables-3/compiled/components/VtTableRow'
     import VtChildRow from 'v-tables-3/compiled/components/VtChildRow'
-    import {h} from "vue"
+    import VtGroupRow from 'v-tables-3/compiled/components/VtGroupRow'
+
+    // The slots you pass to the table (prependBody, appendBody) arrive as functions: this
+    // renders one, or nothing when the slot wasn't passed
+    const SlotContent = ({render}) => typeof render === 'function' ? render() : render
+
+    // Builds the rows (and the group and child rows between them) from the table's props
+    const Rows = ({table}) => {
+        const rows = []
+
+        const addRow = (row, index) => {
+            rows.push(h(VtTableRow, {row, index: table.initialIndex + index + 1}))
+
+            if (table.hasChildRow && table.openChildRows.includes(row[table.uniqueRowId])) {
+                rows.push(h(VtChildRow, {row, index: table.initialIndex + index + 1}))
+            }
+        }
+
+        // `groupBy` nests the data in groups, one level per column
+        const addGroups = (groups, level = 1) => {
+            groups.forEach(group => {
+                rows.push(h(VtGroupRow, {level, value: group.value}))
+
+                if (table.canToggleGroups && table.collapsedGroups.includes(group.value)) return
+
+                if (level === table.groupBy.length) {
+                    group.data.forEach(addRow)
+                } else {
+                    addGroups(group.data, level + 1)
+                }
+            })
+        }
+
+        if (table.groupBy && table.source === 'client') {
+            addGroups(table.data)
+        } else {
+            table.data.forEach(addRow)
+        }
+
+        return rows
+    }
 
     export default {
         name: "MyTableBody",
         props: ['props'],
         components: {
             VtNoResultsRow,
-            vnodes: {
-                functional: true,
-                render: (ctx) => h(ctx.$attrs.vnodes)
-            },
-            TableRows: {
-                functional: true,
-                render(ctx) {
-                    var props = ctx.$attrs;
-
-                    // TODO: add group row
-
-                    var data = [
-                        h(VtTableRow, {
-                            props
-                        })
-                    ];
-
-                    if (props.renderChildRow) {
-                        data.push(h(VtChildRow, {
-                            props
-                        }))
-                    }
-
-                    return data
-                }
-            }
+            SlotContent,
+            Rows
         }
     }
 </script>
