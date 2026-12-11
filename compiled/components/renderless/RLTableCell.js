@@ -4,19 +4,20 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _vue = require("vue");
 var _merge = _interopRequireDefault(require("merge"));
 var _debounce = _interopRequireDefault(require("debounce"));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 var _default = exports.default = {
   name: 'RLTableCell',
-  inject: ['row', 'slots', 'theme', 'orderBy', 'opts', 'render', 'index', 'setEditingCell', 'updateValue', 'revertValue', 'editing', 'getValue', 'columnClass', 'cellClasses', 'componentsOverride', 'isListFilter', 'optionText', 'source', 'dateFormat', 'formatDate', 'tabIndex'],
+  inject: ['row', 'slots', 'theme', 'orderBy', 'opts', 'render', 'highlightMatch', 'filterable', 'index', 'setEditingCell', 'updateValue', 'revertValue', 'editing', 'getValue', 'columnClass', 'cellClasses', 'componentsOverride', 'isListFilter', 'optionText', 'source', 'dateFormat', 'formatDate', 'tabIndex'],
   props: ['column'],
-  render(h) {
+  render() {
     return this.$slots.default({
       opts: this.opts(),
       row: this.Row,
       column: this.column,
-      content: this.content(h),
+      content: this.content(),
       classes: `${this.theme.td} ${this.columnClass(this.column)} ${this.cellClasses(this.column, this.Row)} ${this.sortedClass(this.column)}`.trim(),
       tabIndex: this.tabIndex(),
       override: this.componentsOverride.tableCell
@@ -31,9 +32,9 @@ var _default = exports.default = {
     }
   },
   methods: {
-    content(h) {
+    content() {
       if (this.options.templates[this.column]) {
-        return this.render(this.Row, this.column, this.index, h);
+        return this.render(this.Row, this.column, this.index, _vue.h);
       }
       if (this.slots()[this.column]) {
         var data = {
@@ -46,7 +47,11 @@ var _default = exports.default = {
         }
         return this.slots()[this.column](data);
       }
-      return this.formatCellContent(this.getValue(this.Row, this.column), this.column);
+      const value = this.formatCellContent(this.getValue(this.Row, this.column), this.column);
+      if (typeof value !== 'undefined' && this.options.highlightMatches && this.filterable(this.column)) {
+        return this.highlightMatch(value, this.column, _vue.h);
+      }
+      return value;
     },
     sortedClass(column) {
       if (!this.options.addSortedClassToCells) return '';

@@ -8,6 +8,19 @@ describe(suite + ': Row grouping', () => {
         }, done);
     });
 
+    it('renders the group meta slot beside the group title', (done) => {
+        createWrapper({
+            groupBy: 'continent',
+            groupMeta: [{value: 'Africa', data: 'meta for Africa'}]
+        }, null, {
+            __group_meta: props => 'Meta: ' + props.data
+        });
+
+        run(() => {
+            see('Meta: meta for Africa', 'tbody tr:first-child');
+        }, done);
+    });
+
     it('can sort by group when clicking on a group title', (done) => {
         createWrapper({groupBy:'continent'});
 

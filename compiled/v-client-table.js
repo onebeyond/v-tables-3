@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.default = install;
 var _vuex = _interopRequireDefault(require("./state/vuex"));
 var _normal = _interopRequireDefault(require("./state/normal"));
+var _vue = require("vue");
 var _merge = _interopRequireDefault(require("merge"));
 var _data = _interopRequireDefault(require("./state/data"));
 var _resizeableColumns = _interopRequireDefault(require("./helpers/resizeable-columns"));
@@ -103,7 +104,8 @@ function install(app, globalOptions) {
         loading: false,
         theme: _merge.default.recursive(Theme, themeOverride),
         globalOptions,
-        componentsOverride,
+        // the override components are plain objects: Vue warns if they're made reactive
+        componentsOverride: (0, _vue.markRaw)(componentsOverride),
         currentlySorting: {},
         time: Date.now()
       }, (0, _data.default)(useVuex, "client", this.options.initialPage));

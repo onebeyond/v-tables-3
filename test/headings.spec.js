@@ -26,6 +26,20 @@ describe(suite + ': Headings', () => {
 
     });
 
+    it('passes a working h function to heading render functions', async ()=>{
+        const {h} = require('vue');
+        await setOptions({
+            headings:{
+                name(h) {
+                    return h('h2', {class: 'custom-heading'}, 'Country');
+                }
+            }
+        });
+
+        expect(getHeading(2).html()).toContain('<h2 class="custom-heading">Country</h2>');
+
+    });
+
     it('can use a slot for the heading', ()=>{
         createWrapper({debounce:0},null, {
             h__code:'<p class="the-code">Code</p>'

@@ -4,6 +4,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = install;
+var _vue = require("vue");
 var _merge = _interopRequireDefault(require("merge"));
 var _data = _interopRequireDefault(require("./state/data"));
 var _vuex = _interopRequireDefault(require("./state/vuex"));
@@ -91,7 +92,8 @@ function install(app, globalOptions) {
         loading: true,
         lastKeyStrokeAt: false,
         globalOptions,
-        componentsOverride,
+        // the override components are plain objects: Vue warns if they're made reactive
+        componentsOverride: (0, _vue.markRaw)(componentsOverride),
         theme: _merge.default.recursive(Theme, themeOverride)
       }, (0, _data.default)(useVuex, "server", this.options.initialPage));
     },

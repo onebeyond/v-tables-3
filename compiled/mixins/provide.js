@@ -5,6 +5,7 @@ module.exports = function () {
     count: () => this.count,
     rowWasClicked: this.rowWasClicked,
     render: this.render,
+    highlightMatch: this.highlightMatch,
     groupBy: this.groupBy,
     opts: () => this.opts,
     limit: () => this.limit,

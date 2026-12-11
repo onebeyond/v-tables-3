@@ -10,11 +10,9 @@ module.exports = function (row, column, index, h) {
   }
   var template = this.opts.templates[column];
   template = typeof template == 'function' ? template.apply(this.$root, [h, row, index, column]) : h(template, {
-    attrs: {
-      data: row,
-      column,
-      index
-    }
+    data: row,
+    column,
+    index
   });
   return template;
 };
