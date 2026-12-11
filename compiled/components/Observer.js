@@ -19,7 +19,7 @@ var _default = exports["default"] = {
   },
   render: function render() {
     return (0, _vue.createVNode)("div", {
-      "class": 'observer'
+      "class": "observer"
     }, null);
   },
   mounted: function mounted() {

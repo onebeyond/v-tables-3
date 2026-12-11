@@ -1,6 +1,6 @@
 global.moment = require('moment');
 // setup JSDOM
-require('jsdom-global')()
+require('./dom')
 // vue captures `document` when it is first loaded, so it has to be required after JSDOM is set up
 const { nextTick } = require('vue');
 global.nextTick = nextTick;
