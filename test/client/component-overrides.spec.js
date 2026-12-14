@@ -60,10 +60,7 @@ describe('Client: component override templates', () => {
 			slots,
 			global: {
 				config: {
-					warnHandler: message => {
-						// the per column `filter::<column>` events can't be declared in `emits`
-						if (!/emitted event/.test(message)) warnings.push(message.split('\n')[0]);
-					}
+					warnHandler: message => warnings.push(message.split('\n')[0])
 				}
 			}
 		});

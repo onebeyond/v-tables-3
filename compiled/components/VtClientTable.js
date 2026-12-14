@@ -19,7 +19,7 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 function _default(RLClientTable) {
   return {
     name: 'VtClientTable',
-    emits: _emittedEvents.default.concat(['update', 'input']),
+    emits: _emittedEvents.default,
     components: {
       VtPerPageSelector: _VtPerPageSelector.default,
       VtTable: _VtTable.default,
